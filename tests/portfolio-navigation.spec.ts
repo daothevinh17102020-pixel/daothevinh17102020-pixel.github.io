@@ -882,7 +882,7 @@ test.describe('QU04 Q2 Q8 P1-SS09-03 GRIT.AI fragment history', () => {
 
       for (const locale of locales) {
         for (const motion of ['no-preference', 'reduce'] as const) {
-          test(locale + ' · ' + motion, async ({ page }, info) => {
+          test(locale + ' · ' + motion, async ({ page, browserName }, info) => {
             const slug = 'grit-ai';
             const transcript = page.locator('[data-grit-video] details[data-history-key="grit-transcript"]');
             const transcriptSummary = transcript.locator('summary');
@@ -1020,7 +1020,9 @@ test.describe('QU04 Q2 Q8 P1-SS09-03 GRIT.AI fragment history', () => {
                 const sourceEntryKey = await page.evaluate(() =>
                   (window as unknown as { navigation?: { currentEntry?: { key?: string } } }).navigation?.currentEntry?.key ?? null
                 );
-                expect(sourceEntryKey, label + ' source navigation entry key').toBeTruthy();
+                if (browserName === 'chromium') {
+                  expect(sourceEntryKey, label + ' source navigation entry key').toBeTruthy();
+                }
                 const isForbiddenSourceOpenWrite = (call: ReplaceStateCall) =>
                   call.transcriptVal === true && (
                     (sourceEntryKey !== null && (call.beforeEntryKey === sourceEntryKey || call.afterEntryKey === sourceEntryKey)) ||

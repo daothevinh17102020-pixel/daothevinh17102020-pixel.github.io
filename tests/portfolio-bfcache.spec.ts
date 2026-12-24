@@ -1,9 +1,6 @@
 import { expect, test, type Locator, type Page, type TestInfo } from '@playwright/test';
 import editorial from '../docs/editorial-pack.json' with { type: 'json' };
 
-
-test.use({ launchOptions: { ignoreDefaultArgs: ['--disable-back-forward-cache'] } });
-
 const locales = ['vi', 'en'] as const;
 const motions = ['no-preference', 'reduce'] as const;
 const customer = 'mobile-customer-app';

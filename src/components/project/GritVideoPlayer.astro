@@ -65,7 +65,7 @@ const { walkthrough, transcript } = Astro.props;
     // A failed caption track should not trigger a video reload prompt.
     video.addEventListener('error', showError);
     video.querySelector('source')?.addEventListener('error', showError);
-    if (video.error || video.networkState === video.NETWORK_NO_SOURCE) showError();
+    if (video.error) showError();
     video.addEventListener('playing', () => {
       if (actions.contains(document.activeElement)) video.focus({ preventScroll: true });
       actions.hidden = true;

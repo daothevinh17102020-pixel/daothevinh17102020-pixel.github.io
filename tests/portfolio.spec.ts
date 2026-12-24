@@ -58,6 +58,15 @@ async function targetSizes(page: Page) {
     }));
 }
 
+function badgeDimensions(badge: Locator) {
+  return badge.evaluate(element => {
+    const range = document.createRange();
+    range.selectNodeContents(element);
+    const { width, height } = element.getBoundingClientRect();
+    return { width, height, lines: new Set([...range.getClientRects()].map(rect => rect.top)).size };
+  });
+}
+
 for (const locale of locales) {
   const home = locale === 'vi' ? '/vi/' : '/';
   const other = locale === 'vi' ? 'en' : 'vi';
@@ -264,12 +273,7 @@ for (const locale of locales) {
                 const number = String(index + 1).padStart(2, '0');
                 const badge = page.locator(`#${id} h2, h2#${id}`).getByText(number, { exact: true });
                 await expect(badge).toBeVisible();
-                const dimensions = await badge.evaluate(element => {
-                  const range = document.createRange();
-                  range.selectNodeContents(element);
-                  const { width, height } = element.getBoundingClientRect();
-                  return { width, height, lines: new Set([...range.getClientRects()].map(rect => rect.top)).size };
-                });
+                const dimensions = await badgeDimensions(badge);
                 measurements.badges.push({ number, ...dimensions });
                 expect.soft(dimensions.lines, `badge ${number} ${JSON.stringify(dimensions)}`).toBe(1);
               }
@@ -304,6 +308,114 @@ for (const locale of locales) {
           await info.attach('layout.json', { body: JSON.stringify(report, null, 2), contentType: 'application/json' });
           expect(failures, 'Navigation targets smaller than 44×44 CSS pixels').toEqual([]);
         });
+    }
+
+    test.describe('QU02 CR-D04 CR-M01 automated zoom 200% and 400%', () => {
+      test.use({ reducedMotion: 'reduce' });
+
+      for (const { zoom, width, height } of [
+        { zoom: '200%', width: 640, height: 400 },
+        { zoom: '400%', width: 320, height: 200 },
+      ]) {
+        test(`${zoom} reflow at ${width}×${height}`, async ({ page }, info) => {
+          await page.setViewportSize({ width, height });
+          await page.goto(home);
+          await page.evaluate(() => document.fonts.ready.then(() => undefined));
+
+          const measureReflow = () => page.evaluate(() => ({
+            width: window.innerWidth, height: window.innerHeight,
+            scrollWidth: document.documentElement.scrollWidth,
+          }));
+          const closed = await measureReflow();
+          expect(closed).toMatchObject({ width, height });
+          expect(closed.scrollWidth, 'Home with closed menu').toBeLessThanOrEqual(closed.width + 1);
+
+          const numbers = ['01', '02', '03', '04', '05'];
+          const badges = page.locator('h2 .section-number');
+          await expect(badges).toHaveText(numbers);
+          for (const [index, number] of numbers.entries()) {
+            const badge = badges.nth(index);
+            await expect(badge).toBeVisible();
+            expect((await badgeDimensions(badge)).lines, `badge ${number}`).toBe(1);
+          }
+
+          const header = page.locator('header');
+          const skip = page.getByRole('link', { name: copy.skipLink, exact: true });
+          await page.keyboard.press('Tab');
+          await expect(skip).toBeFocused();
+          await expectViewport(skip, width, height);
+          await page.keyboard.press('Enter');
+          await expect(page.locator('#main')).toBeFocused();
+
+          const menu = header.locator('details');
+          const toggle = menu.locator('summary');
+          await toggle.press('Enter');
+          await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+          const open = await measureReflow();
+          expect(open.scrollWidth, 'Home with open menu').toBeLessThanOrEqual(open.width + 1);
+          await page.keyboard.press('Escape');
+          await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+          await expect(toggle).toBeFocused();
+
+          const cta = page.locator('main').getByRole('link', { name: copy.hero.primaryCta, exact: true });
+          await cta.click();
+          await expect(page).toHaveURL(`${home}#projects`);
+          await expect(header.locator(`a[hreflang="${locale}"]`)).toHaveAttribute('aria-current', 'page');
+
+          const menuContact = menu.locator('a[href="#contact"]');
+          await toggle.click();
+          await menuContact.click();
+          await expect(page).toHaveURL(`${home}#contact`);
+          await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+          await expect(menuContact).toHaveAttribute('aria-current', 'location');
+
+          const email = page.locator(contactRegion).locator('a[href^="mailto:"]');
+          const mailto = `mailto:${editorial.person.email}`;
+          await expect(email).toHaveAttribute('href', mailto);
+          await email.scrollIntoViewIfNeeded();
+          await expectViewport(email, width, height);
+          // Observe keyboard activation without handing off to the system mail client.
+          await email.evaluate((anchor: HTMLAnchorElement) => anchor.addEventListener('click', event => {
+            event.preventDefault();
+            anchor.dataset.activatedHref = anchor.getAttribute('href') ?? '';
+          }, { once: true }));
+          await email.press('Enter');
+          await expect(email).toHaveAttribute('data-activated-href', mailto);
+
+          await info.attach('zoom.json', {
+            body: JSON.stringify({ locale, zoom, desktop: { width: 1280, height: 800 }, closed, open }),
+            contentType: 'application/json',
+          });
+        });
+      }
+    });
+
+    if (locale === 'en') {
+      for (const { width, height } of [{ width: 320, height: 640 }, { width: 360, height: 800 }]) {
+        test(`P2-03 BANK-01 “Four features” at ${width}×${height}`, async ({ page }) => {
+          await page.setViewportSize({ width, height });
+          await page.goto(`${customer}#evidence`);
+          await page.evaluate(() => document.fonts.ready.then(() => undefined));
+          const heading = page.locator('h2#evidence');
+          await expect(heading).toHaveText('Four features');
+          await heading.scrollIntoViewIfNeeded();
+          await expectViewport(heading, width, height);
+          const { scrollWidth, clientWidth, textVisible } = await heading.evaluate(element => {
+            const range = document.createRange();
+            range.selectNodeContents(element);
+            const { scrollWidth, clientWidth } = document.documentElement;
+            const lines = [...range.getClientRects()];
+            return {
+              scrollWidth, clientWidth,
+              textVisible: lines.length > 0 && lines.every(rect =>
+                [rect.left + 1, rect.right - 1].every(x =>
+                  element.contains(document.elementFromPoint(x, rect.top + rect.height / 2)))),
+            };
+          });
+          expect(scrollWidth).toBeLessThanOrEqual(clientWidth);
+          expect(textVisible, 'Both ends of every title line must be visible').toBe(true);
+        });
+      }
     }
 
     test('QU05 keyboard skip, mobile menu and native TOC', async ({ page }, info) => {
@@ -644,38 +756,55 @@ for (const locale of locales) {
       expect((await pdf.body()).subarray(0, 5).toString()).toBe('%PDF-');
     });
 
-    test('Q7 three cold mobile loads', async ({ browser }, info) => {
+    test('Q7 three cold mobile loads', async ({ browser, browserName }, info) => {
       const baseURL = test.info().project.use.baseURL;
-      const samples: { run: number; lcpMs: number; cls: number; scriptGzipBytes: number; portraitBytes: number }[] = [];
+      const chromium = browserName === 'chromium';
+      const pixel = devices['Pixel 7'];
+      type Metrics = { lcpMs: number | null; cls: number | null };
+      type MetricsWindow = { portfolioTestMetrics: Metrics };
+      const samples: (Metrics & { run: number; scriptGzipBytes: number; portraitBytes: number })[] = [];
       for (let run = 1; run <= 3; run++) {
-        const context = await browser.newContext({ ...devices['Pixel 7'], baseURL, serviceWorkers: 'block' });
+        const device = chromium ? pixel : {
+          viewport: pixel.viewport, deviceScaleFactor: pixel.deviceScaleFactor, hasTouch: true,
+          isMobile: browserName === 'webkit',
+        };
+        const context = await browser.newContext({ ...device, baseURL, serviceWorkers: 'block' });
         try {
           const page = await context.newPage();
-          const session = await context.newCDPSession(page);
-          await session.send('Network.enable');
-          await session.send('Network.setCacheDisabled', { cacheDisabled: true });
-          await page.addInitScript(() => {
-            const metrics = { lcpMs: 0, cls: 0 };
+          if (chromium) {
+            const session = await context.newCDPSession(page);
+            await session.send('Network.enable');
+            await session.send('Network.setCacheDisabled', { cacheDisabled: true });
+          }
+          await page.addInitScript(chromium => {
+            const supported = window.PerformanceObserver?.supportedEntryTypes ?? [];
+            const hasLcp = chromium || supported.includes('largest-contentful-paint');
+            const hasCls = chromium || supported.includes('layout-shift');
+            const metrics: Metrics = { lcpMs: hasLcp ? 0 : null, cls: hasCls ? 0 : null };
             Object.defineProperty(window, 'portfolioTestMetrics', { value: metrics });
-            new PerformanceObserver(list => {
-              metrics.lcpMs = list.getEntries().at(-1)?.startTime ?? metrics.lcpMs;
-            }).observe({ type: 'largest-contentful-paint', buffered: true });
-            let windowStart = 0;
-            let lastShift = 0;
-            let sessionValue = 0;
-            new PerformanceObserver(list => {
-              for (const entry of list.getEntries() as (PerformanceEntry & { hadRecentInput: boolean; value: number })[]) {
-                if (entry.hadRecentInput) continue;
-                if (entry.startTime - lastShift >= 1000 || entry.startTime - windowStart >= 5000) {
-                  sessionValue = 0;
-                  windowStart = entry.startTime;
+            if (hasLcp) {
+              new PerformanceObserver(list => {
+                metrics.lcpMs = list.getEntries().at(-1)?.startTime ?? metrics.lcpMs;
+              }).observe({ type: 'largest-contentful-paint', buffered: true });
+            }
+            if (hasCls) {
+              let windowStart = 0;
+              let lastShift = 0;
+              let sessionValue = 0;
+              new PerformanceObserver(list => {
+                for (const entry of list.getEntries() as (PerformanceEntry & { hadRecentInput: boolean; value: number })[]) {
+                  if (entry.hadRecentInput) continue;
+                  if (entry.startTime - lastShift >= 1000 || entry.startTime - windowStart >= 5000) {
+                    sessionValue = 0;
+                    windowStart = entry.startTime;
+                  }
+                  lastShift = entry.startTime;
+                  sessionValue += entry.value;
+                  metrics.cls = Math.max(metrics.cls ?? 0, sessionValue);
                 }
-                lastShift = entry.startTime;
-                sessionValue += entry.value;
-                metrics.cls = Math.max(metrics.cls, sessionValue);
-              }
-            }).observe({ type: 'layout-shift', buffered: true });
-          });
+              }).observe({ type: 'layout-shift', buffered: true });
+            }
+          }, chromium);
           type ResponseBody = ReturnType<APIResponse['body']>;
           const scripts = new Map<string, ResponseBody>();
           let portrait: ResponseBody | undefined;
@@ -687,13 +816,14 @@ for (const locale of locales) {
           });
           expect((await page.goto(home, { waitUntil: 'load' }))?.status()).toBe(200);
           await page.evaluate(() => document.fonts.ready.then(() => undefined));
-          await page.waitForFunction(() =>
-            (window as unknown as { portfolioTestMetrics: { lcpMs: number } }).portfolioTestMetrics.lcpMs > 0);
+          await page.waitForFunction(chromium => {
+            const { lcpMs } = (window as unknown as MetricsWindow).portfolioTestMetrics;
+            return (lcpMs ?? 0) > 0 || (!chromium && lcpMs === null);
+          }, chromium);
           const { lcpMs, cls, inlineScripts } = await page.evaluate(async () => {
             // Let layout-shift observers collect late paint and font changes after load.
             await new Promise(resolve => setTimeout(resolve, 500));
-            const metrics = (window as unknown as { portfolioTestMetrics: { lcpMs: number; cls: number } })
-              .portfolioTestMetrics;
+            const metrics = (window as unknown as MetricsWindow).portfolioTestMetrics;
             const inlineScripts = [...document.querySelectorAll('script:not([src])')]
               .filter(script => ['', 'module', 'text/javascript', 'application/javascript']
                 .includes((script as HTMLScriptElement).type))
@@ -709,11 +839,20 @@ for (const locale of locales) {
           await context.close();
         }
       }
-      const median = (key: 'lcpMs' | 'cls' | 'scriptGzipBytes' | 'portraitBytes') =>
-        samples.map(sample => sample[key]).sort((a, b) => a - b)[1];
+      const median = (key: 'lcpMs' | 'cls' | 'scriptGzipBytes' | 'portraitBytes') => {
+        const values = samples.map(sample => sample[key]).filter(value => value !== null);
+        return values.length === samples.length ? values.sort((a, b) => a - b)[1] : null;
+      };
       const report = {
-        locale, device: 'Pixel 7 emulation', viewport: devices['Pixel 7'].viewport,
-        browser: browser.version(), network: 'loopback, no throttling', cache: 'disabled, fresh context per run',
+        locale, device: chromium ? 'Pixel 7 emulation' : 'Pixel 7 viewport and touch', viewport: pixel.viewport,
+        browser: browser.version(), network: 'loopback, no throttling',
+        cache: chromium ? 'disabled, fresh context per run' : 'fresh context per run, CDP unavailable',
+        measurement: {
+          cacheOverride: chromium ? 'CDP Network.setCacheDisabled' : 'Omitted: CDP is Chromium-only',
+          lcpMs: median('lcpMs') === null ? 'largest-contentful-paint entry type unavailable' : 'PerformanceObserver',
+          cls: median('cls') === null ? 'layout-shift entry type unavailable' : 'PerformanceObserver',
+          bytes: 'Playwright response bodies and inline scripts',
+        },
         samples, medians: {
           lcpMs: median('lcpMs'), cls: median('cls'),
           scriptGzipBytes: median('scriptGzipBytes'), portraitBytes: median('portraitBytes'),

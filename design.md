@@ -1,6 +1,7 @@
+**Phiên bản 1.4.1 · Đặc tả triển khai PORT-002 · UI-PF-008 · 24/12/2026**
+
 # design.md · Chuẩn thiết kế portfolio Dao The Vinh
 
-**Phiên bản 1.4.0 · Đặc tả triển khai PORT-002 · UI-PF-007 · 23/12/2026**
 Chủ trì thiết kế duy trì tài liệu này. [Quy tắc thay đổi](AGENTS.md) áp dụng cho cả bản đầu lẫn lần chỉnh nhỏ sau này. Tra [nội dung](docs/content.md) để lấy dữ kiện và [QA](docs/qa.md) để xác định bằng chứng. Mã D01–D10 phải ổn định qua các phiên. Chuẩn này áp dụng cho preview VI/EN theo [hợp đồng PORT-002-04-C02 v1.1](exports/port-002-run/contract.md). Dùng [bản chữ đã khóa](exports/port-002-run/01/copy.md) §1–3 cùng điều chỉnh trong hợp đồng. Các trường tương thích còn lưu khi dựng mẫu không quyết định phần hiển thị. D08 tách phạm vi mẫu và tích hợp.
 
 ## D01 · Ý đồ và thứ tự đọc
@@ -159,7 +160,7 @@ H7 01 Dự án / một câu về SmartSotek và dự án cá nhân
    Đăng ký vay                                    Xác minh tại hiện trường
    [Mobile Customer App                           [Mobile Field System
     Đóng góp về prototype Visily và FSD            Bàn giao hồ sơ và yêu cầu BPM
-    Xem phân tích đăng ký vay →]                   Xem quy trình xác minh →]
+    Xem phân tích đăng ký vay →]                   Xem phân tích xác minh →]
 
    Dự án cá nhân · Business Analyst & Product Owner
    [GRIT.AI                                        Poster 16:9
@@ -179,7 +180,7 @@ H7 01 Dự án / câu dẫn
    Đăng ký vay
    [Mobile Customer App / đóng góp / Xem phân tích đăng ký vay →]
    Xác minh tại hiện trường
-   [Mobile Field System / đóng góp / Xem quy trình xác minh →]
+   [Mobile Field System / đóng góp / Xem phân tích xác minh →]
    Dự án cá nhân · Business Analyst & Product Owner
    [GRIT.AI / mục đích / câu hỏi / Xem bài phân tích và demo → / poster]
 H8 → H9 → HA → HB cùng thứ tự, mỗi nhóm xếp dọc
@@ -247,11 +248,13 @@ Bọc nhãn trong `<span>` cao tối thiểu 44px, cho phép xuống dòng. Ch�
 | Lời mời | Xem phân tích đăng ký vay | Read the loan case study |
 | BANK-02 · nhãn | Xác minh tại hiện trường | Field verification |
 | Tóm tắt | Tôi phân tích việc bàn giao hồ sơ xác minh và xác định yêu cầu tích hợp BPM. | I analyzed case handoffs for field verification and defined BPM integration requirements. |
-| Lời mời | Xem quy trình xác minh | See the verification process |
+| Lời mời | Xem phân tích xác minh | Read the verification case study |
 | GRIT.AI · loại | Dự án cá nhân | Personal project |
 | Mục đích | GRIT.AI giúp sinh viên điểm danh bằng khuôn mặt và giảng viên theo dõi chuyên cần theo ca học. | Students check in with face recognition, and instructors track attendance by class session. |
 | Câu hỏi | Hủy khi đang chụp có đồng nghĩa với xóa hồ sơ sinh viên? | Does canceling a scan delete the student record? |
 | Lời mời | Xem bài phân tích và demo | Read the case study and watch the demo |
+
+**P2-SS09-01 · BANK-02.** Lời mời trên thẻ Mobile Field System dùng cùng cách gọi bài phân tích như BANK-01. Bài nêu phạm vi bàn giao hồ sơ và tích hợp BPM, không hàm ý mô tả trọn quy trình xác minh theo trình tự.
 
 **Một liên kết cho mỗi bài.** Mỗi article có đúng một `a[data-card]` đến đầu bài bằng `getProjectPath(meta.lang, slug)`, không hash. Mẫu dưới thay SLUG bằng `mobile-customer-app`, `mobile-field-system` hoặc `grit-ai`. Dùng id duy nhất. Tên truy cập lấy từ chữ hiển thị bên trong liên kết theo thứ tự DOM gồm tên bài, tóm tắt, câu hỏi nếu có và lời mời. Mỗi phần tử đóng góp một lần. Không dùng aria-labelledby hoặc aria-label để bỏ qua một phần chữ. Tóm tắt và câu hỏi vẫn đọc được trong luồng văn bản. Không thêm tên ẩn lặp, điều khiển lồng, lớp phủ hay sự kiện trên article. Cho phép chọn chữ.
 
@@ -300,13 +303,15 @@ Dùng `page.diagram` theo ngôn ngữ của từng bài cho hình và danh sách
 | AI · Claude Code · Codex | Xem vai trò của tôi trong GRIT.AI / See my role in GRIT.AI | `projects/grit-ai/#contribution` mở bằng việc viết đặc tả và điều phối công cụ lập trình AI. Tách khỏi cách dùng AI hỗ trợ BA nói chung |
 | Data · SQL · ERD · DBeaver | Đọc về phần hỗ trợ ERD / My role in ERD modeling | `projects/mobile-customer-app/#contribution` mở bằng việc hỗ trợ Senior BA phân tích lược đồ và lập ERD. Chỉ mô tả phần việc |
 
-**HA · Học vấn / Education.** Đọc trường, kỳ, chuyên ngành, GPA và học bổng trước hai khóa đào tạo và chứng nhận. Hoạt động dùng `details` mặc định đóng, `summary` mở bằng Enter, Space hoặc chạm. Bỏ dòng học phần khỏi giao diện, giữ dữ liệu nguồn. Giữ cụm cuối “mại (TMU)” hoặc “University (TMU)” cùng nhau, cho phép ngắt phần còn lại. Preview ghi đúng “09/2024 – nay (theo CV 11/2026)” hoặc “Sep 2024 – Present (per Nov 2026 CV)”. Chưa xác nhận lại tình trạng học tập.
+**HA · Học vấn / Education.** Đọc trường, kỳ, chuyên ngành, GPA và học bổng trước hai khóa đào tạo và chứng nhận. Hoạt động dùng `details` mặc định đóng, `summary` mở bằng Enter, Space hoặc chạm. Bỏ dòng học phần khỏi giao diện, giữ dữ liệu nguồn. Giữ cụm cuối “mại (TMU)” hoặc “University (TMU)” cùng nhau, cho phép ngắt phần còn lại. Ngày 24/12/2026, chủ hồ sơ xác nhận đang học tại TMU. Hiển thị “09/2024 – nay” (VI) và “Sep 2024 – Present” (EN), bỏ ghi chú về tháng lập CV.
 
 **HB và P6 (CR-D12, R2-D06).** Kết trang chủ, bài và E1 bằng dải liên hệ nền `--soft`, chữ căn theo khung trang, đệm dọc 24px. Email là CTA chính duy nhất trong dải, nền `--accent`, chữ `--ink`, hiển thị địa chỉ C5 có thể chọn, trùng `mailto:`. Cho ngắt địa chỉ dài, không chèn ký tự vào dữ liệu sao chép. Sau email, đặt **Sao chép email / Copy email** và **LinkedIn** cùng cấp, viền `--control`, chữ 600, cách nhau 12px, cho xuống hàng khi thiếu chỗ. GitHub rồi CV (PDF, EN) là liên kết phụ gạch chân ở hàng kế. Giữ `footer.line` và tách `#top` về đầu trang hiện tại. Cùng thứ tự DOM và Tab trên hai trang chủ, sáu bài và hai trang lỗi. Chỉ trang chủ có số 05. D06–D07 quy định focus và sao chép.
 
 ### P1–P6 · Khung đọc Case Study
 
 Trên cả ba bài VI/EN, áp dụng `text-wrap: balance` cho tiêu đề `h2` và `h3` dài để tránh một từ đứng riêng ở dòng cuối, nhất là câu hỏi G03. Cho phép ngắt dòng theo chiều rộng cột, không chèn ngắt dòng cố định.
+
+**P2-03 · BANK-01 EN.** Giữ nguyên tiêu đề `h2#evidence` “Four features” và `text-wrap: balance`. Ở 320–360px, kiểm tra cả hai từ hiển thị rõ, ngắt dòng cân đối khi cần, không cắt chữ hay tràn ngang.
 
 - **P1–P2.** Đặt liên kết “Tất cả dự án / All projects” trước loại dự án, h1 duy nhất và câu hỏi `header.subtitle`. Cả CaseStudyHeader và bố cục dự phòng chỉ hiện ba cặp đầu của `header.facts`. Dải thông tin dùng `dl` nền `--panel`, viền ngang 1px `--rule`, đệm 16px, khe 12px. Thứ tự là tổ chức hoặc loại dự án, vai trò, thời gian. Từ 768px, chia phần rộng còn lại sau khi trừ đệm và khe theo **38% / 34% / 28%** bằng `minmax(0, 38fr) minmax(0, 34fr) minmax(0, 28fr)`. Căn đầu từng cặp, nhãn 14/21 cách giá trị 4px, cho ngắt theo từ và giữ “Company Limited” cùng dòng khi đủ chỗ. Dưới 768px xếp dọc. Hai bài ngân hàng dùng “Thời gian làm việc / Employment period” theo C03. Quy mô nhóm chỉ hiện ở H8. GRIT.AI dùng vai trò G01 và kỳ cá nhân “09/2026 – nay / Sep 2026 – Present”.
 - **P3 (CR-D10)** từ 1100px, mục lục trái 220px sticky cách đáy header thực tế 16px, cách thân bài 48px, cuộn trong chiều cao còn lại nếu cần và dừng trước HB. Dưới 1100px dùng `details` sau dẫn nhập. Nhãn “Mục lục / Contents” 16/24 đậm 700 màu `--ink`, cách nhóm link 12px. Các link 15/22 đậm 400, đệm 8×12px, cao tối thiểu 44px. Đường dọc liên tục 1px `--rule` ở mép trái danh sách. Đoạn cam 3px `--accent-ink` đè lên đường này đúng chiều cao link `aria-current="location"`, kể cả khi nhãn xuống hai dòng. Giữ cùng dấu hiệu khi mở mục lục hẹp. Không làm lệch chữ khi chuyển mục.
@@ -329,7 +334,9 @@ Trên cả ba bài VI/EN, áp dụng `text-wrap: balance` cho tiêu đề `h2` v
 
 **Bản chữ.** Dưới khung đặt chú thích “Video minh họa sản phẩm / Product walkthrough” và transcript đầy đủ theo ngôn ngữ trang trong `<details>` có `<summary>` rõ nghĩa. Khi mở, chừa khoảng cách trên tối thiểu `var(--s3)` (12px) cho khối `.transcript` ngay sau `<summary>`. Vòng focus bàn phím của `<summary>` không được chạm hoặc che bất kỳ pixel nào của dòng đầu “Phiên 01” hay dòng tương ứng ở bản EN. Dùng `walkthrough.sessionLabel` (“Phiên / Session”) và `transcript[locale]`, giữ ghi chú phiên 06.
 
-V3 ở preview nội bộ dùng 17 cue cho mỗi ngôn ngữ, giữ nguyên nguồn và giới hạn G04. Khi không có video hợp lệ cho preview, bỏ player, mục `#walkthrough` ở thân bài, mục lục và liên kết đổi ngôn ngữ. Lỗi phát tạm thời vẫn giữ mục, bản chữ và phương án D07. Luôn giữ `#evidence`. Quyền công bố và duyệt âm thanh là điều kiện riêng.
+V3 ở preview nội bộ dùng 17 cue cho mỗi ngôn ngữ, giữ nguyên nguồn và giới hạn G04. Khi không có video hợp lệ cho preview, bỏ player, mục `#walkthrough` ở thân bài, mục lục và liên kết đổi ngôn ngữ. Lỗi phát tạm thời vẫn giữ mục, bản chữ và phương án D07. Luôn giữ `#evidence`. Ngày 24/12/2026, chủ hồ sơ xác nhận quyền công bố G04 và duyệt đủ 90 giây giọng đọc của bản V3.
+
+**Đích phát hành.** Ngày 24/12/2026, chủ hồ sơ chốt `SITE_URL = https://daothevinh17102020-pixel.github.io` cho website tĩnh trên GitHub Pages qua kho độc lập. Giữ kho `GIRT.AI` ở chế độ riêng tư.
 
 **`GritDecisionMatrix` · `#evidence`.** H2 và mục lục dùng câu hỏi “Khi nào cần giữ hồ sơ?” / “When should the record be kept?”. Đoạn dẫn nêu xác nhận hủy làm camera dừng chụp, còn hồ sơ và ảnh cần xét điều kiện riêng. Tiếp đến là `priorityNote` nêu rõ **D ưu tiên** khi chưa xác minh an toàn trước quyết định. Đặt `decisionMatrix.title` làm caption bảng và h3 của nhóm thẻ hẹp, “Xử lý hồ sơ và ảnh khi hủy đăng ký khuôn mặt” / “Student records and photos after a canceled face scan”. Không lấy lại h2 làm caption.
 
@@ -367,9 +374,9 @@ Chỉ chuyển động bằng `transform` và `opacity` với `--ease-out`. Đ�
 | P3 | Khi tiêu đề qua đáy header cộng 16px, chuyển `aria-current="location"` và đoạn 3px theo D05. Chữ `--deep` đậm 600, nền `--soft` hiện bằng opacity trong 160ms | Mỗi lần chỉ một mục hiện tại trong mục lục đang hiển thị. Đồng bộ khi vào bằng hash và khi cuộn đến cuối bài. Khi cập nhật mục hiện tại theo cuộn, không giành focus, tự mở details, ghi lịch sử hoặc kéo trang. Khi Back/Forward, phục hồi trạng thái theo bước 11 bên dưới |
 | Hình ngân hàng và bảng P5 | Hiện ngay mọi nhãn, chú thích, đường nét và ô dữ liệu. Giữ tĩnh cả khi chạm | Không tabindex, hover, chọn đáp án hoặc điều hướng từ dẫn chứng tĩnh. Poster H7 thuộc liên kết mở bài |
 
-Áp dụng `prefers-reduced-motion: reduce` cho cả trang và trang lỗi. Đưa thời lượng về 0ms, tắt animation và cuộn mượt, giữ mũi tên đứng yên. Thanh ảnh hiện ở chiều dài cuối, gạch chân, nền chọn và focus phản hồi tức thì. Không ẩn nội dung chờ JS, không cuộn cưỡng bức, tự phát âm thanh hoặc video. Không để header, overflow hoặc menu cắt vòng focus.
+Áp dụng `prefers-reduced-motion: reduce` cho cả trang và trang lỗi. Đưa thời lượng về 0ms, tắt animation và cuộn mượt, giữ mũi tên đứng yên. Thanh ảnh hiện ở chiều dài cuối, gạch chân, nền chọn và focus phản hồi tức thì. Không ẩn nội dung chờ JS, không cuộn cưỡng bức, tự phát âm thanh hoặc video. Với `GritVideoPlayer` trên Firefox, khi Back/Forward với `preload="none"`, riêng trạng thái `networkState === NETWORK_NO_SOURCE` không đủ để báo lỗi phát lại. Áp dụng điều kiện ở D07. Không để header, overflow hoặc menu cắt vòng focus.
 
-**Vòng focus H7 và P3.** Dùng chung `scroll-margin-block-end: var(--s2)` cho liên kết thẻ, summary mục lục và liên kết mục lục. Khoảng cuộn 8px chứa cả viền 3px và khoảng cách 3px, kể cả khi làm tròn tọa độ. Giữ khoảng cuộn trên của trang theo D04 và giữ nguyên bố cục.
+**Vòng focus H7 và P3.** Dùng chung `scroll-margin-block-end: var(--s2)` cho liên kết thẻ, summary mục lục và liên kết mục lục. Khoảng cuộn 8px chứa cả viền 3px và khoảng cách 3px, kể cả khi làm tròn tọa độ. Trên mọi trang, đặt `scroll-padding-bottom: var(--s4)` trên `html` để chừa chỗ cho viền focus ở đáy viewport. Giữ khoảng cuộn trên của trang theo D04 và giữ nguyên bố cục.
 
 ### Điều hướng và phục hồi điểm đọc
 
@@ -402,7 +409,7 @@ Chỉ chuyển động bằng `transform` và `opacity` với `--ease-out`. Đ�
 | Poster H7 | Giữ tỷ lệ 16:9, chữ GRIT.AI trang trí phía sau lớp nền ảnh CSS `/media/grit-ai-poster.jpg` | Khi không có tài sản hợp lệ, bỏ phần ảnh và giữ khối chữ | Lỗi tải vẫn thấy nền và tên dự phòng trong cùng liên kết, không icon ảnh vỡ hay tải lặp. Vai trò, tên, mục đích, câu hỏi, lời mời luôn hiện từ HTML | Ảnh không che chữ, không tạo Tab riêng, chạm ảnh đi tới đầu bài |
 | CV | Dùng PDF EN đã lược thông tin tại `/cv/Dao-The-Vinh-Business-Analyst-CV.pdf` | Thiếu PDF thì bỏ link H6 và HB, báo trong QA và giữ liên hệ | Link gãy chặn nghiệm thu, không thay bằng CV gốc | Mở đúng PDF, không báo tải xong chỉ từ click |
 | Sao chép | Khóa thao tác lặp khi promise đang chờ | Thiếu địa chỉ thì bỏ cả nút và báo lỗi dữ liệu | Khi bị từ chối hoặc thiếu API dùng `contactSection.copyErrorFallback` “Hãy chọn địa chỉ email và sao chép thủ công.” / “Select the email address and copy it manually.” | aria-live polite báo “Đã sao chép” hoặc “Copied”, đặt lại sau 2 giây, giữ focus |
-| `GritVideoPlayer` | Poster, `preload="none"`, tải khi người xem bấm | Không có video hợp lệ cho preview thì ẩn player, giữ bảng G03 | Báo lỗi theo ngôn ngữ trang, hiện nút **Thử lại / Retry** và link **Đọc bảng quyết định / Read the decision table** tới `#evidence`. Giữ bản chữ. Chỉ tải lại khi bấm nút | Xóa báo lỗi khi phát được. Kiểm tra điều khiển gốc, phụ đề và thoát toàn màn hình |
+| `GritVideoPlayer` | Poster, `preload="none"`, tải khi người xem bấm | Không có video hợp lệ cho preview thì ẩn player, giữ bảng G03 | Chỉ báo lỗi phát lại khi `video.error` khác `null` hoặc khi `<video>` hay `<source>` phát sự kiện `error`. Dùng ngôn ngữ trang, hiện nút **Thử lại / Retry** và link **Đọc bảng quyết định / Read the decision table** tới `#evidence`. Giữ bản chữ. Chỉ tải lại khi bấm nút | Xóa báo lỗi khi phát được. Kiểm tra điều khiển gốc, phụ đề và thoát toàn màn hình |
 | Dự án | Sinh sẵn toàn bộ thẻ | Không sinh thẻ trống, báo thiếu dự án bắt buộc | Bài thiếu hoặc link gãy chặn phát hành | Mỗi link tới đúng tiêu đề, có lối quay về |
 
 - Khi tắt JS, dùng điều hướng HTML sẵn có, menu mở thuần HTML hoặc danh sách hiện trong luồng. Giữ P3, liên kết ngôn ngữ theo bài, mailto, địa chỉ có thể chọn và mọi link thật. Chỉ hiện nút sao chép khi có trình xử lý. Nếu danh sách điều hướng mở cao che nội dung, bỏ sticky trong trạng thái đó. Tên và lời mời từng bài, poster và đường về P1 đều dùng href thật. Khi tắt JS, kiểm hành vi điều hướng HTML và Back gốc, ghi riêng giới hạn về giữ fragment khi đổi locale, đóng bằng Escape và phục hồi focus bằng script.
@@ -535,10 +542,18 @@ Chụp riêng VI và EN, cùng môi trường, dữ liệu đúng từng phiên 
 
 - **H7.** So DOM và ảnh trước/sau từ lúc mở, ngay sau H6 và sau khi trở về. Đối chiếu nhãn ngoài link, số Tab, tên truy cập, khoảng cách, gạch dưới, hover, active, focus và lỗi poster. Kiểm tiêu đề bằng trình đọc màn hình khi có. Bỏ màu vẫn phân biệt được nghiệp vụ. Không có sơ đồ, chú thích, bảng quyết định hoặc hàng đầu ra trên home.
 - **CR-D04, CR-M01.** Ở các mốc từ 320px đến 1440px trên trang chủ, từng bài và E1 của cả hai ngôn ngữ, chụp trước Tab, khi H0 nhận focus và sau Enter. Yêu cầu 0px chữ thương hiệu bị cắt nửa, nội dung không nhảy, focus đến `main`. Trên trang chủ kiểm tra cả năm số một dòng, kể cả khi zoom 400%. Thử menu mở và đóng ở 200% và 400%, kiểm tra `aria-current` và trạng thái mở qua `aria-expanded` của nút hoặc `open` của `details`, khi có JS Escape trả focus và CTA tới được sau cuộn dọc.
-- **H8–HA.** Ảnh một vị trí, hai đích đầu bài và ba nhóm kỹ năng. Với cả sáu tổ hợp H9, ghi URL, kiểm câu dẫn hoặc đoạn đầu nguyên văn theo [hợp đồng §4](exports/port-002-run/contract.md) độc lập với JSON đang chạy. Chụp ngay khi neo ổn định, thấy trọn câu trả lời dưới header mà không cuộn thêm. So mốc TMU có điều kiện và hoạt động đóng/mở bằng phím.
+- **H8–HA.** Ảnh một vị trí, hai đích đầu bài và ba nhóm kỹ năng. Với cả sáu tổ hợp H9, ghi URL, kiểm câu dẫn hoặc đoạn đầu nguyên văn theo [hợp đồng §4](exports/port-002-run/contract.md) độc lập với JSON đang chạy. Chụp ngay khi neo ổn định, thấy trọn câu trả lời dưới header mà không cuộn thêm. So mốc TMU với hai bản đã xác nhận tại D05, kiểm tra không còn ghi chú về tháng lập CV. Thử đóng/mở hoạt động bằng phím.
 - **P1–P5.** Chụp ba cặp thông tin, mục lục sticky và details, tiêu đề hai dòng, cuối bài, aria-current, link trực tiếp và đổi locale. Chụp P5 ở 639, 640, 1440px, cả bản bỏ màu. Đo chiều cao sơ đồ đăng ký vay ở cùng khung desktop. Kiểm danh sách và sơ đồ đúng nhãn, giới hạn sát hình. So lại P2-03 ở BANK-01 EN 320 và 360px với tiêu đề “Four features”. Chụp GRIT.AI tại #walkthrough và #evidence, video bị chặn, thử lại, bản chữ, bảng và ví dụ B.
 - **P6, HB, E1.** Chụp khoảng P6–HB, đích đọc tiếp, về danh sách và #contact từ từng lối. Trên 10 trang, kiểm focus ở h2 rồi email, sao chép, LinkedIn, GitHub, CV và về đầu trang khi có đủ điều khiển. Chụp chờ, thành công, từ chối, thiếu clipboard, không JS, email dài và đường thoát hai 404. Đối chiếu PDF, OG với D09.
 - **Bằng chứng.** So cặp ảnh cùng viewport trước khi so pixel, ghi rõ khi thiếu ảnh cùng trạng thái. Không tự chấp nhận ảnh mới. Ghi kết quả Q7, Q8 và phần chưa thử trên Chromium, Firefox, WebKit, thiết bị thật hoặc trình đọc màn hình theo QA.
+
+### Đối chiếu phát hành PORT-002-05 · UI-PF-008
+
+- **P2-SS09-01 và P2-03.** Ở 320px, 360px, 390px và 1440px, đối chiếu ảnh trước/sau cho cả VI và EN. Trên H7, so hai lời mời với bảng D05, kiểm tra tên truy cập và mở đúng bài từ thẻ BANK-02. Trong BANK-01, so “Bốn chức năng” / “Four features” ở mục lục và `h2#evidence`. Kiểm kỹ cách ngắt dòng bản EN ở 320px và 360px theo D05.
+- **E2E và khả năng tiếp cận.** Sau khi cài `firefox-1589` và `webkit-2413`, chạy trên cả ba trình duyệt thực tế Chromium, Firefox và WebKit. Ghi riêng phiên bản, kết quả, ảnh và số đo của từng trình duyệt. **FF-04.** Kiểm tra `scroll-padding-bottom: var(--s4)` trên `html`. Dùng Tab và Shift+Tab trên cả VI và EN, kiểm tra toàn bộ viền focus khi phần tử sát đáy viewport.
+- **Zoom tự động 200% và 400% (CR-D04, CR-M01).** Ở cả hai mức, đo `scrollWidth ≤ clientWidth` của trang và kiểm tra nội dung không bị cắt. Thử mở, đóng và chọn mục trong menu, kiểm tra các badge 01–05 vẫn rõ trên một dòng, cuộn dọc tới dải liên hệ và kích hoạt liên kết email bằng bàn phím. Ghi cách mô phỏng và kích thước vùng nhìn thực tế.
+- **QD.** Sau khi tích hợp RC10, đối chiếu toàn bộ đợt 1.4.0 → 1.4.1 trong kho Git độc lập với `CLEAN_BASE_SHA = 28864fa249cbbec6fea7bcc5c08bcb0d4aba9a5e`. Chạy `node tools/check-design.mjs 28864fa249cbbec6fea7bcc5c08bcb0d4aba9a5e` và lưu kết quả cùng ảnh VI/EN cho SS09-RC10.
+- **Kiểm tra trực tiếp.** Ghi riêng các lượt thử trên điện thoại vật lý, với trình đọc màn hình của hệ điều hành thật và với nhà tuyển dụng thật. Khi chưa có bằng chứng, ghi “chưa thử” cho từng mục. Kết quả tự động không xác nhận các trải nghiệm này.
 
 ### Đối chiếu sau kiểm toán M6
 
@@ -590,5 +605,6 @@ Lề an toàn 72px mỗi cạnh, vùng nội dung 1056×486px nền trắng. Că
 | UI-PF-005 | 1.3.1 | 23/12/2026 | D04–D08 | PORT-002 M4 · Sau PASS_M3, cập nhật VI/EN theo R2-D01–R2-D04 và R2-D06–R2-D07 cho sơ đồ H7/P5, trích đoạn CF03, HB và focus. Làm rõ player, lỗi tải, bảng và ví dụ B ở P5 | [D08](#d08--các-điểm-phải-đối-chiếu-bằng-hình) và [QA](docs/qa.md) QU02–QU09, QD. Chờ triển khai, ảnh trước/sau kể cả H8 ở 320px, số đo DOM và review độc lập |
 | UI-PF-006 | 1.3.2 | 23/12/2026 | D01, D02, D05, D08 | PORT-002 M6 · Chốt chuẩn VI/EN cho focus transcript và H0, hàng A và câu hỏi G03 của CF03, số 05 tại HB, ngắt dòng H2/H3 trong Case Study và phụ đề V3 | [D08 · M6](#đối-chiếu-sau-kiểm-toán-m6) và [QA](docs/qa.md) QD. Chờ triển khai, ảnh trước/sau, số đo DOM và review độc lập |
 | UI-PF-007 | 1.4.0 | 23/12/2026 | D01–D08, bảo toàn D09 | PORT-002-04 · Từ Hero tới bài trong hai lần kích hoạt. H7 một liên kết mỗi bài và poster GRIT.AI, H8–HB, P1–P6, CF03, phục hồi focus và lỗi VI/EN. FIX P01 · P1-SS05-01/02 · Tên H7 theo chữ hiện và vòng focus H7/P3 khi Tab (D05, D06, D08). FIX P02 · P1-SS05-03 · QU04 kiểm vị trí đọc sau đổi VI/EN và Back/Forward qua P3 hoặc URL trực tiếp (D06, D08). FIX P03 · P1-SS05-03 · Bổ sung ca phục hồi điểm đọc khung bài không hash và giữa sơ đồ (D06, D08). FIX P04 · P1-SS05-03 · QU04 kiểm đổi ngôn ngữ ngay sau Enter ở P3 (D06, D08). FIX-R1 · P1-SS09-01 · Giữ trạng thái mở/đóng theo từng mục lịch sử và điểm đọc QU04 (D06, D08). SS08-QU04-01 · Đo H3 trong hình bo, giữ lưới thẻ và H2 (D08). FIX-R2 · P1-SS09-02 + P1-SS09-TEST-01 · Giữ điểm đọc khi bfcache hỗn hợp, tách cấu hình Playwright và kiểm bốn cạnh H3 cùng 9/9 điểm H2 mỗi lần Back (D08/QU04). FIX-R3 · Vòng 3/3 · P1-SS09-03 + SS08-RC03-TEST-01 · Phục hồi trạng thái đóng khi thiếu khóa và kiểm mục hiện tại theo chiều rộng khi P3 đóng (D06, D08). FIX-R4 · Vòng 4 (chủ hồ sơ chốt) · P1-SS09-03 · Phân biệt click tạo fragment mới với Back/Forward, thêm spy replaceState và bỏ kỳ vọng trình duyệt tự trả focus về summary (D06, D08). FIX-R5 · Vòng 5 (chủ hồ sơ chốt) · P1-A01/A02 + P1-RC05-B-01/02 + P2-RC05-B-01 · Giữ transcript khi chọn lại cùng hash, giữ scrollY khi Back giữa fragment, spy replaceState append-only, kiểm đủ mốc đọc và hậu duệ summary (D06, D08). | [Bằng chứng P04](exports/port-002-run/00/pack-P03/evidence.md) · [Chẩn đoán điểm đọc P03](exports/port-002-run/00/fix-P03/evidence.md) · [Ảnh và số đo P02](exports/port-002-run/00/QU04-P02.html) · [Đối chiếu FIX](exports/port-002-run/00/report.md) · [Ảnh và số trước](exports/port-002-run/03/report.md) · [Khóa chuẩn 02B](exports/port-002-run/02/report.md) · Chờ ảnh sau, QU01–QU10, review độc lập và mốc QD hợp lệ |
+| UI-PF-008 | 1.4.1 | 24/12/2026 | D05, D06, D07, D08 | PORT-002-05 · Chốt phát hành công khai GitHub Pages (SITE_URL), xác nhận TMU và G04, sửa nhãn CTA BANK-02 (P2-SS09-01), kiểm lại P2-03, mở rộng E2E Firefox/WebKit và zoom 200%/400%, nối mốc QD. RC10 · P0-SS09-REL-01 loại PII thật khỏi regex trong `validate.ts`, FF-01/02 chặn báo lỗi giả ở `GritVideoPlayer`, FF-04 giữ viền focus bằng `scroll-padding-bottom` và đồng bộ CTA H7.2 tại `docs/content.md:92`. | CLEAN_BASE_SHA 28864fa249cbbec6fea7bcc5c08bcb0d4aba9a5e · RC10 · Chờ E2E 3 trình duyệt, QD và SS09-RC10 |
 
 Mẫu dòng tiếp theo dùng mã, phiên bản, ngày, mục, lý do cùng thành phần, đường dẫn bằng chứng và kết quả. Bản đầu chưa có ảnh chuẩn. Nếu triển khai đúng nguyên văn 1.0.0, trước khi viết UI bổ sung bộ tình huống thực tế tại D08 và một dòng phiên bản mới cho đợt triển khai đầu, tránh dùng lại UI-PF-001.
