@@ -1,0 +1,55 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import SiteHeader from '@components/navigation/SiteHeader.astro';
+import SiteFooter from '@components/contact/SiteFooter.astro';
+import en from '@content/en';
+import { getHomePath } from '@/i18n/routes';
+import type { LocalizedSiteContent } from '@models/schema';
+
+interface Props { content?: LocalizedSiteContent }
+const { content = en } = Astro.props;
+const { meta: { lang: locale }, notFound, skipLink } = content;
+const home = getHomePath(locale);
+---
+<BaseLayout {locale} pageType="404" title={notFound.metaTitle} description={notFound.metaDescription} {skipLink}>
+  <SiteHeader slot="header" {content} />
+  <div class="container error-page">
+    <p class="num">{notFound.code}</p>
+    <h1>{notFound.title}</h1>
+    <p class="prose">{notFound.message}</p>
+    <div class="actions">
+      <a href={home}>{notFound.homeCta}</a>
+      <a href={home + '#projects'}>{notFound.projectsCta}</a>
+    </div>
+  </div>
+  <SiteFooter slot="footer" {content} />
+</BaseLayout>
+
+<style>
+  @layer components {
+    .error-page { padding-block: var(--section-gap); }
+    .num { color: var(--deep); font: var(--type-meta); margin-block-end: var(--s3); }
+    .prose { color: var(--muted); font: var(--type-lead); margin-block-start: var(--s4); }
+    .actions { display: flex; flex-wrap: wrap; gap: var(--s3); margin-block-start: var(--s6); }
+    a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-block-size: var(--s9);
+      padding: var(--s3) var(--s5);
+      font: var(--type-nav);
+      color: var(--ink);
+      text-decoration: none;
+      border: var(--hairline) solid var(--control);
+      border-radius: var(--radius-button);
+    }
+    a:first-child { background: var(--accent); border-color: var(--accent-ink); }
+    @media (hover: hover) {
+      a:hover { background: var(--raised); }
+      a:first-child:hover { background: var(--accent-hover); }
+    }
+    a:active { background: var(--soft); }
+    a:first-child:active { background: var(--accent-pressed); }
+    @media (max-width: 479px) { a { width: 100%; } }
+  }
+</style>

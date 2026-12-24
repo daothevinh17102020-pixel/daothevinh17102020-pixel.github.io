@@ -1,0 +1,22 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import content from '@content/vi';
+import SiteHeader from '@components/navigation/SiteHeader.astro';
+import SiteFooter from '@components/contact/SiteFooter.astro';
+import HeroSection from '@components/home/HeroSection.astro';
+import ProjectsSection from '@components/home/ProjectsSection.astro';
+import ExperienceSection from '@components/home/ExperienceSection.astro';
+import SkillsSection from '@components/home/SkillsSection.astro';
+import EducationSection from '@components/home/EducationSection.astro';
+
+const { meta, skipLink } = content;
+---
+<BaseLayout locale={meta.lang} title={meta.homeTitle} description={meta.homeDescription} {skipLink}>
+  <SiteHeader slot="header" {content} />
+  <HeroSection hero={content.hero} />
+  <ProjectsSection {content} />
+  <ExperienceSection section={content.experienceSection} locale={meta.lang} />
+  <SkillsSection section={content.skillsSection} locale={meta.lang} />
+  <EducationSection section={content.educationSection} />
+  <SiteFooter slot="footer" {content} home />
+</BaseLayout>

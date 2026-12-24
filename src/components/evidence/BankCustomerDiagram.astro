@@ -1,0 +1,102 @@
+---
+import type { ProjectPages } from '@models/schema';
+interface Props {
+  diagram: ProjectPages['mobile-customer-app']['diagram'];
+}
+const { diagram } = Astro.props;
+// Product card, customer profile, loan settings, document.
+const icons = [
+  'M2 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z M2 8h16 M5 13h4',
+  'M13.5 6a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM3 17c0-3 3-5 7-5s7 2 7 5z',
+  'M2 6h3m4 0h9M2 14h9m4 0h3M9 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0ZM15 14a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z',
+  'M4 2h8l4 4v12H4z M11 2v5h5 M7 10h6m-6 4h4',
+];
+---
+<figure class="customer">
+  <div class="frame list">
+    <p>{diagram.mobileListHeading}</p>
+    <ul>
+      {diagram.branches.map(label => <li>{label}</li>)}
+    </ul>
+  </div>
+  <div class="frame map" role="img" aria-label={diagram.alt}>
+    {diagram.branches.map((label, i) => (
+      <div class="branch">
+        <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20"
+          fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+          <path d={icons[i]} vector-effect="non-scaling-stroke" />
+        </svg>
+        {label}
+      </div>
+    ))}
+    <p>{diagram.center}</p>
+    {['upper', 'lower'].map(side => (
+      <svg class={side} aria-hidden="true" focusable="false" viewBox="0 0 100 100"
+        preserveAspectRatio="none" fill="none" stroke="currentColor">
+        <path d="M25 0L44 100 M75 0L56 100" vector-effect="non-scaling-stroke" />
+      </svg>
+    ))}
+  </div>
+  <figcaption>{diagram.caption}</figcaption>
+</figure>
+
+<style>
+  @layer components {
+    figure { container-type: inline-size; }
+    .frame {
+      border-radius: var(--radius-media);
+      background: var(--panel);
+      padding: var(--s4);
+      font: 600 1rem/1.625rem var(--font-sans);
+    }
+    p { font-weight: 700; }
+    ul { padding-inline-start: var(--s5); }
+    li { margin-top: var(--s2); }
+    li::marker { color: var(--accent-ink); }
+    .map { display: none; }
+    svg { stroke-width: var(--artifact-stroke); color: var(--accent-ink); }
+    figcaption { margin-top: var(--s3); color: var(--muted); font: var(--type-meta); font-weight: 400; }
+    @media (min-width: 640px) {
+      @container (min-width: 30rem) {
+        .list { display: none; }
+        .map {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          grid-template-rows: auto minmax(var(--s6), 1fr) auto minmax(var(--s6), 1fr) auto;
+          padding: var(--s6);
+          aspect-ratio: 2.05;
+          min-block-size: min-content;
+          row-gap: var(--s2);
+          text-align: center;
+        }
+        .map p { grid-area: 3 / 1 / 4 / -1; font: var(--type-lead); font-weight: 700; }
+        .map p::after {
+          content: "";
+          display: block;
+          margin: var(--s2) auto 0;
+          width: var(--s7);
+          height: var(--hero-stroke);
+          background: var(--accent-ink);
+        }
+        .branch {
+          display: grid;
+          gap: var(--s2);
+          justify-items: center;
+          color: var(--ink);
+          font-weight: 700;
+          text-wrap: balance;
+        }
+        .branch:nth-child(-n+2) { grid-row: 1; }
+        .branch:nth-child(n+3) { grid-row: 5; }
+        .upper, .lower {
+          grid-column: 1 / -1;
+          width: 100%;
+          height: 100%;
+          color: var(--control);
+        }
+        .upper { grid-row: 2; }
+        .lower { grid-row: 4; transform: scaleY(-1); }
+      }
+    }
+  }
+</style>

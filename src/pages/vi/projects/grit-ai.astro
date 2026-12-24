@@ -1,0 +1,30 @@
+---
+import ProjectLayout from '@layouts/ProjectLayout.astro';
+import content from '@content/vi';
+import SiteHeader from '@components/navigation/SiteHeader.astro';
+import SiteFooter from '@components/contact/SiteFooter.astro';
+import CaseStudyHeader from '@components/project/CaseStudyHeader.astro';
+import CaseStudyToc from '@components/project/CaseStudyToc.astro';
+import CaseStudyBody from '@components/project/CaseStudyBody.astro';
+import CaseStudyFooter from '@components/project/CaseStudyFooter.astro';
+import GritDecisionMatrix from '@components/project/GritDecisionMatrix.astro';
+import GritVideoPlayer from '@components/project/GritVideoPlayer.astro';
+import { transcript } from '@content/transcript';
+
+const slug = 'grit-ai';
+const locale = content.meta.lang;
+const page = content.projectPages[slug];
+---
+<ProjectLayout {locale} {slug} {page} skipLink={content.skipLink}>
+  <SiteHeader slot="header" {content} hasWalkthrough={true} />
+  <CaseStudyHeader slot="back" {page} {locale} back />
+  <CaseStudyHeader slot="intro" {page} {locale} />
+  <CaseStudyToc slot="toc" {page} hasWalkthrough={true} />
+  <CaseStudyBody {page}>
+    <GritVideoPlayer slot="video" {locale} walkthrough={page.walkthrough} transcript={transcript[locale]} />
+    <GritDecisionMatrix slot="decision-matrix" {locale}
+      decisionMatrix={page.decisionMatrix} acceptanceExample={page.acceptanceExample} />
+  </CaseStudyBody>
+  <CaseStudyFooter slot="next" {page} />
+  <SiteFooter slot="footer" {content} />
+</ProjectLayout>

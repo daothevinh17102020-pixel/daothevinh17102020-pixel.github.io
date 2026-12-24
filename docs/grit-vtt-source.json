@@ -1,0 +1,207 @@
+{
+  "sourceReference": "Approved GRIT.AI V3 caption source",
+  "videoSha256": "D2BA8BA33DBBE62CDDF1B14F94EF42A058E0791D87015A54089E575A32A385D8",
+  "cues": [
+    {
+      "session": "01",
+      "start": "00:00:00.533",
+      "end": "00:00:03.500",
+      "viText": "Mất 15 đến 20 phút mỗi buổi để điểm danh thủ công?",
+      "enText": "Does manual roll call take 15–20 minutes per class?"
+    },
+    {
+      "session": "01",
+      "start": "00:00:04.733",
+      "end": "00:00:08.867",
+      "viText": "Với GRIT.AI, sinh viên tự điểm danh bằng khuôn mặt ngay trên điện thoại.",
+      "enText": "With GRIT.AI, students check in on their phones using face recognition."
+    },
+    {
+      "session": "02",
+      "start": "00:00:13.233",
+      "end": "00:00:16.100",
+      "viText": "GRIT.AI hỗ trợ hai phương thức đăng ký khuôn mặt,",
+      "enText": "Students can register their faces on GRIT.AI"
+    },
+    {
+      "session": "02",
+      "start": "00:00:16.400",
+      "end": "00:00:19.967",
+      "viText": "quét trực tiếp qua camera hoặc tải ảnh lên để giảng viên xác thực.",
+      "enText": "by live scan or by uploading a photo for instructor review."
+    },
+    {
+      "session": "3.1",
+      "start": "00:00:22.967",
+      "end": "00:00:25.333",
+      "viText": "Sinh viên mở link cố định giảng viên đã gửi,",
+      "enText": "Students open their instructor’s fixed link,"
+    },
+    {
+      "session": "3.1",
+      "start": "00:00:25.567",
+      "end": "00:00:28.400",
+      "viText": "bật camera điện thoại và xem kết quả ngay trên màn hình.",
+      "enText": "turn on the phone camera and see the result on screen."
+    },
+    {
+      "session": "3.2",
+      "start": "00:00:30.833",
+      "end": "00:00:33.500",
+      "viText": "GRIT.AI kiểm tra dấu hiệu giả mạo khuôn mặt.",
+      "enText": "GRIT.AI checks for signs of face spoofing."
+    },
+    {
+      "session": "3.2",
+      "start": "00:00:34.667",
+      "end": "00:00:37.367",
+      "viText": "Giảng viên có thể yêu cầu dùng cùng mạng với máy chủ",
+      "enText": "Instructors can limit check-ins to the server’s network"
+    },
+    {
+      "session": "3.2",
+      "start": "00:00:37.633",
+      "end": "00:00:40.433",
+      "viText": "hoặc giới hạn phạm vi điểm danh quanh lớp bằng GPS.",
+      "enText": "or use GPS to allow them only near the classroom."
+    },
+    {
+      "session": "3.3",
+      "start": "00:00:42.900",
+      "end": "00:00:47.200",
+      "viText": "Khi quá tải, GRIT.AI tự xếp lượt theo khả năng xử lý của máy chủ.",
+      "enText": "Under heavy load, GRIT.AI queues check-ins based on server capacity."
+    },
+    {
+      "session": "3.4",
+      "start": "00:00:49.767",
+      "end": "00:00:51.667",
+      "viText": "Khách không xem được ảnh chụp điểm danh.",
+      "enText": "Guests can’t view check-in photos."
+    },
+    {
+      "session": "3.4",
+      "start": "00:00:52.300",
+      "end": "00:00:54.200",
+      "viText": "Hệ thống tự xóa ảnh khi hết hạn.",
+      "enText": "Photos are auto-deleted on expiry."
+    },
+    {
+      "session": "04",
+      "start": "00:00:55.967",
+      "end": "00:00:58.067",
+      "viText": "Vì sao sinh viên bị ghi nhận đi muộn?",
+      "enText": "Why was a student marked late?"
+    },
+    {
+      "session": "04",
+      "start": "00:00:59.933",
+      "end": "00:01:03.600",
+      "viText": "Giảng viên có thể tra từng buổi, đối chiếu giờ quét với lịch dạy của lớp",
+      "enText": "Instructors can review each session, compare scan and class times"
+    },
+    {
+      "session": "04",
+      "start": "00:01:04.000",
+      "end": "00:01:07.367",
+      "viText": "và cộng điểm phát biểu vào điểm chuyên cần ngay trên cùng một nền tảng.",
+      "enText": "and add participation points to attendance scores in one place."
+    },
+    {
+      "session": "05",
+      "start": "00:01:15.333",
+      "end": "00:01:17.533",
+      "viText": "Giảng viên có thể tùy chỉnh chế độ điểm danh",
+      "enText": "Instructors can set the attendance mode"
+    },
+    {
+      "session": "05",
+      "start": "00:01:17.800",
+      "end": "00:01:21.000",
+      "viText": "và xuất bảng điểm chuyên cần của cả lớp trực tiếp sang Excel.",
+      "enText": "and export the class’s attendance scores directly to Excel."
+    }
+  ],
+  "transcript": {
+    "vi": [
+      {
+        "session": "01",
+        "paragraphs": [
+          "Mất 15 đến 20 phút mỗi buổi để điểm danh thủ công? Với GRIT.AI, sinh viên tự điểm danh bằng khuôn mặt ngay trên điện thoại."
+        ]
+      },
+      {
+        "session": "02",
+        "paragraphs": [
+          "GRIT.AI hỗ trợ hai phương thức đăng ký khuôn mặt, quét trực tiếp qua camera hoặc tải ảnh lên để giảng viên xác thực."
+        ]
+      },
+      {
+        "session": "3.1–3.4",
+        "paragraphs": [
+          "Sinh viên mở link cố định giảng viên đã gửi, bật camera điện thoại và xem kết quả ngay trên màn hình.",
+          "GRIT.AI kiểm tra dấu hiệu giả mạo khuôn mặt. Giảng viên có thể yêu cầu dùng cùng mạng với máy chủ hoặc giới hạn phạm vi điểm danh quanh lớp bằng GPS.",
+          "Khi quá tải, GRIT.AI tự xếp lượt theo khả năng xử lý của máy chủ.",
+          "Khách không xem được ảnh chụp điểm danh. Hệ thống tự xóa ảnh khi hết hạn."
+        ]
+      },
+      {
+        "session": "04",
+        "paragraphs": [
+          "Vì sao sinh viên bị ghi nhận đi muộn? Giảng viên có thể tra từng buổi, đối chiếu giờ quét với lịch dạy của lớp và cộng điểm phát biểu vào điểm chuyên cần ngay trên cùng một nền tảng."
+        ]
+      },
+      {
+        "session": "05",
+        "paragraphs": [
+          "Giảng viên có thể tùy chỉnh chế độ điểm danh và xuất bảng điểm chuyên cần của cả lớp trực tiếp sang Excel."
+        ]
+      },
+      {
+        "session": "06",
+        "paragraphs": [],
+        "note": "Phiên 06 không có lời đọc."
+      }
+    ],
+    "en": [
+      {
+        "session": "01",
+        "paragraphs": [
+          "Does manual roll call take 15–20 minutes per class? With GRIT.AI, students check in on their phones using face recognition."
+        ]
+      },
+      {
+        "session": "02",
+        "paragraphs": [
+          "Students can register their faces on GRIT.AI by live scan or by uploading a photo for instructor review."
+        ]
+      },
+      {
+        "session": "3.1–3.4",
+        "paragraphs": [
+          "Students open their instructor’s fixed link, turn on the phone camera and see the result on screen.",
+          "GRIT.AI checks for signs of face spoofing. Instructors can limit check-ins to the server’s network or use GPS to allow them only near the classroom.",
+          "Under heavy load, GRIT.AI queues check-ins based on server capacity.",
+          "Guests can’t view check-in photos. Photos are auto-deleted on expiry."
+        ]
+      },
+      {
+        "session": "04",
+        "paragraphs": [
+          "Why was a student marked late? Instructors can review each session, compare scan and class times and add participation points to attendance scores in one place."
+        ]
+      },
+      {
+        "session": "05",
+        "paragraphs": [
+          "Instructors can set the attendance mode and export the class’s attendance scores directly to Excel."
+        ]
+      },
+      {
+        "session": "06",
+        "paragraphs": [],
+        "note": "There is no narration in session 06."
+      }
+    ]
+  }
+}

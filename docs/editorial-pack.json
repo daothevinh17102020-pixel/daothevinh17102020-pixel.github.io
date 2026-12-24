@@ -1,0 +1,1053 @@
+{
+  "person": {
+    "name": "Dao The Vinh",
+    "role": "Business Analyst",
+    "topics": "Digital Banking · AI · Data",
+    "email": "daothevinh17102020@gmail.com",
+    "linkedinUrl": "https://www.linkedin.com/in/thevinhdao27/",
+    "githubUrl": "https://github.com/daothevinh17102020-pixel",
+    "githubLabel": "GitHub"
+  },
+  "experience": [
+    {
+      "id": "smartsotek",
+      "company": "SmartSotek Company Limited",
+      "role": "IT Business Analyst",
+      "startMonth": "2025-08",
+      "endMonth": "2026-03",
+      "teamSize": 5,
+      "tools": [
+        "Draw.io",
+        "Visily",
+        "Lark",
+        "DBeaver"
+      ],
+      "projectIds": [
+        "mobile-customer-app",
+        "mobile-field-system"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "mobile-customer-app",
+      "slug": "mobile-customer-app",
+      "type": "employer",
+      "employerId": "smartsotek",
+      "order": 1
+    },
+    {
+      "id": "mobile-field-system",
+      "slug": "mobile-field-system",
+      "type": "employer",
+      "employerId": "smartsotek",
+      "order": 2
+    },
+    {
+      "id": "grit-ai",
+      "slug": "grit-ai",
+      "type": "personal",
+      "employerId": null,
+      "startMonth": "2026-09",
+      "ongoing": true,
+      "role": "Business Analyst & Product Owner",
+      "order": 3
+    }
+  ],
+  "locales": {
+    "en": {
+      "meta": {
+        "lang": "en",
+        "localeLabel": "English",
+        "siteName": "Dao The Vinh",
+        "homeTitle": "Dao The Vinh — Business Analyst · Digital Banking, AI and Data",
+        "homeDescription": "Explore Dao The Vinh’s work on loan registration and field verification at SmartSotek, plus a personal project on class attendance.",
+        "ogTitle": "Dao The Vinh",
+        "ogSubtitle": "Business Analyst",
+        "ogTopics": "Digital Banking · AI · Data"
+      },
+      "skipLink": "Skip to main content",
+      "brand": "Dao The Vinh",
+      "nav": {
+        "ariaLabel": "Main navigation",
+        "menuOpen": "Open menu",
+        "menuClose": "Close menu",
+        "items": {
+          "projects": "Projects",
+          "experience": "Experience",
+          "skills": "Skills",
+          "education": "Education",
+          "contact": "Contact"
+        }
+      },
+      "langSwitch": {
+        "ariaLabel": "Choose language",
+        "en": "English",
+        "vi": "Vietnamese"
+      },
+      "hero": {
+        "role": "Business Analyst",
+        "name": "Dao The Vinh",
+        "topics": "Digital Banking · AI · Data",
+        "intro": "I analyzed loan application requirements and wrote functional specifications for a digital banking app.",
+        "portraitAlt": "Portrait of Dao The Vinh",
+        "portraitFallback": "DTV",
+        "portraitFallbackAriaHidden": true,
+        "primaryCta": "View projects",
+        "secondaryCta": "View CV (PDF, EN)",
+        "secondaryCtaMeta": "PDF in English"
+      },
+      "projectsSection": {
+        "number": "01",
+        "title": "Projects",
+        "lead": "My two projects at SmartSotek covered loan applications and field verification, while GRIT.AI is my personal project.",
+        "viewCaseStudy": "View case study",
+        "readMoreAriaPrefix": "Read the case study on",
+        "items": {
+          "mobile-customer-app": {
+            "badge": "Loan applications",
+            "title": "Mobile Customer App",
+            "summary": "I prototyped the loan application flow in Visily and wrote the functional specification document (FSD).",
+            "ctaLabel": "Read the loan case study"
+          },
+          "mobile-field-system": {
+            "badge": "Field verification",
+            "title": "Mobile Field System",
+            "summary": "I analyzed case handoffs for field verification and defined BPM integration requirements.",
+            "ctaLabel": "See the verification process"
+          },
+          "grit-ai": {
+            "typeLabel": "Personal project",
+            "title": "GRIT.AI",
+            "summary": "Students check in with face recognition, and instructors track attendance by class session.",
+            "ctaLabel": "Read the case study and watch the demo",
+            "question": "Does canceling a scan delete the student record?"
+          }
+        }
+      },
+      "experienceSection": {
+        "number": "02",
+        "title": "Experience",
+        "company": "SmartSotek Company Limited",
+        "role": "IT Business Analyst",
+        "period": "08/2025 – 03/2026",
+        "teamLabel": "Team of 5",
+        "summary": "I gathered requirements, mapped business and system flows, and wrote functional specifications.",
+        "noteSingleRole": "I worked on both banking projects in the same IT Business Analyst role at SmartSotek.",
+        "projectLinks": [
+          {
+            "label": "Mobile Customer App",
+            "href": "/projects/mobile-customer-app/"
+          },
+          {
+            "label": "Mobile Field System",
+            "href": "/projects/mobile-field-system/"
+          }
+        ]
+      },
+      "skillsSection": {
+        "number": "03",
+        "title": "Skills",
+        "pillars": [
+          {
+            "title": "Digital Banking",
+            "description": "I analyzed how customers apply for loans and how teams hand off cases for verification.",
+            "evidenceLinkLabel": "See both banking case studies",
+            "evidenceHref": "#projects",
+            "toolsLine": "Draw.io · Visily · Lark"
+          },
+          {
+            "title": "AI",
+            "description": "I use AI to help elicit requirements and draft documents. On GRIT.AI, I wrote specifications and coordinated AI coding tools.",
+            "evidenceLinkLabel": "See my role in GRIT.AI",
+            "evidenceHref": "/projects/grit-ai/#contribution",
+            "toolsLine": "Claude Code · Codex"
+          },
+          {
+            "title": "Data",
+            "description": "On Mobile Customer App, I assisted senior BAs with database schema analysis and ERD modeling.",
+            "evidenceLinkLabel": "My role in ERD modeling",
+            "evidenceHref": "/projects/mobile-customer-app/#contribution",
+            "toolsLine": "SQL · ERD · DBeaver"
+          }
+        ],
+        "toolsLabel": "Tools and methods"
+      },
+      "educationSection": {
+        "number": "04",
+        "title": "Education",
+        "university": {
+          "name": "Thuongmai University (TMU)",
+          "major": "Business Analytics in Digital Environment",
+          "period": "Sep 2024 – Present (per Nov 2026 CV)",
+          "gpa": "3.23/4.00",
+          "scholarship": "Academic Scholarship for Top 10 Excellent Students",
+          "courseworkLabel": "Relevant coursework",
+          "coursework": [
+            "Python",
+            "Management Information Systems",
+            "Database Systems",
+            "Data Analytics"
+          ]
+        },
+        "trainingLabel": "Training",
+        "training": [
+          {
+            "name": "AI for Business Analyst (AI4BA)",
+            "period": "05/2025 – 06/2026",
+            "description": "I practiced using AI to elicit requirements, write specifications, draft test cases and manage changes."
+          },
+          {
+            "name": "Business Analysis Academy",
+            "program": "IT Business Analysis",
+            "period": "02/2025 – 06/2025",
+            "description": "I modeled processes, wrote use cases and user stories, designed wireframes and practiced SQL."
+          }
+        ],
+        "certificationsLabel": "Certifications",
+        "certifications": [
+          "MOS 2019",
+          "Business Analyst Foundation"
+        ],
+        "activitiesSummary": "Student activities and volunteering",
+        "activities": [
+          {
+            "name": "TTP Life Coaching",
+            "role": "Advisory Team Member",
+            "period": "07/2024 – 01/2026",
+            "description": "I joined a career guidance program for 1,000+ high school students. I helped organize and guide students in 5+ online workshops."
+          },
+          {
+            "name": "Executive Committee – Student Association, Faculty of Economic Mathematics",
+            "period": "10/2024 – 10/2025",
+            "description": "I helped organize academic events, including a seminar that drew 300+ students."
+          }
+        ]
+      },
+      "contactSection": {
+        "number": "05",
+        "title": "Contact",
+        "lead": "Have a question about a project or a Business Analyst role? Email me.",
+        "emailLabel": "Email",
+        "copyButton": "Copy email",
+        "copyingLabel": "Copying…",
+        "copiedLabel": "Copied",
+        "copyErrorFallback": "Select the email address and copy it manually.",
+        "linkedinLabel": "LinkedIn",
+        "githubLabel": "GitHub",
+        "cvLinkLabel": "View CV (PDF, EN)",
+        "backToTop": "Back to top"
+      },
+      "footer": {
+        "line": "Dao The Vinh · Business Analyst",
+        "copyright": "© Dao The Vinh"
+      },
+      "projectPages": {
+        "mobile-customer-app": {
+          "metaTitle": "Mobile Customer App — Dao The Vinh",
+          "metaDescription": "How I used a Visily prototype and functional specifications to clarify loan application requirements at SmartSotek.",
+          "backToProjects": "All projects",
+          "tocLabel": "Contents",
+          "tocToggleLabel": "Contents",
+          "header": {
+            "typeBadge": "Employer project",
+            "title": "Mobile Customer App",
+            "subtitle": "How did I turn loan application requirements into a prototype and functional specifications?",
+            "facts": [
+              {
+                "label": "Employer",
+                "value": "SmartSotek Company Limited"
+              },
+              {
+                "label": "Role",
+                "value": "IT Business Analyst"
+              },
+              {
+                "label": "Employment period",
+                "value": "08/2025 – 03/2026"
+              },
+              {
+                "label": "Team size",
+                "value": "5 people"
+              }
+            ]
+          },
+          "nextProject": {
+            "label": "Next project",
+            "title": "Mobile Field System",
+            "href": "/projects/mobile-field-system/"
+          },
+          "contactCtaLabel": "Contact",
+          "sections": [
+            {
+              "id": "context",
+              "title": "Loan applications",
+              "paragraphs": [
+                "I used a prototype to show how customers apply for a loan. My functional specifications explained how the system handles their data.",
+                "The app covered the loan lifecycle from eKYC to settlement. I focused on analyzing loan applications."
+              ]
+            },
+            {
+              "id": "contribution",
+              "title": "My contribution and deliverables",
+              "paragraphs": [
+                "For loan applications, I assisted senior BAs with database schema analysis and entity relationship diagrams (ERDs).",
+                "I gathered stakeholder requirements and mapped the business flows and the exchange of data between the app and backend systems."
+              ],
+              "deliverablesTitle": "Deliverables",
+              "deliverables": [
+                "I created wireframes and a prototype in Visily to show how customers use the four loan application features.",
+                "I documented business rules and processing logic in the functional specification document (FSD). It also covered API mapping, data validation and exception handling."
+              ]
+            },
+            {
+              "id": "evidence",
+              "title": "Four features",
+              "paragraphs": [
+                "These four features show what the loan application prototype covered."
+              ],
+              "limitsLabel": "Scope and limits",
+              "limits": "I supported senior BAs on the data work. Internal screens, the actual schema and customer data are omitted."
+            }
+          ],
+          "diagram": {
+            "center": "Loan registration",
+            "branches": [
+              "Product selection",
+              "Customer details",
+              "Loan setup",
+              "Document uploads"
+            ],
+            "caption": "Four features from my CV. The branches do not indicate screen order.",
+            "mobileListHeading": "Features in scope",
+            "alt": "Loan registration covers product selection, customer details, loan setup and document uploads."
+          }
+        },
+        "mobile-field-system": {
+          "metaTitle": "Mobile Field System — Dao The Vinh",
+          "metaDescription": "How I analyzed case handoffs among three teams and defined BPM integration requirements for routing cases and processing verification results.",
+          "backToProjects": "All projects",
+          "tocLabel": "Contents",
+          "tocToggleLabel": "Contents",
+          "header": {
+            "typeBadge": "Employer project",
+            "title": "Mobile Field System",
+            "subtitle": "What did the BPM integration need to support when teams handed off cases for verification?",
+            "facts": [
+              {
+                "label": "Employer",
+                "value": "SmartSotek Company Limited"
+              },
+              {
+                "label": "Role",
+                "value": "IT Business Analyst"
+              },
+              {
+                "label": "Employment period",
+                "value": "08/2025 – 03/2026"
+              },
+              {
+                "label": "Team size",
+                "value": "5 people"
+              }
+            ]
+          },
+          "nextProject": {
+            "label": "Next project",
+            "title": "GRIT.AI",
+            "href": "/projects/grit-ai/"
+          },
+          "contactCtaLabel": "Contact",
+          "sections": [
+            {
+              "id": "context",
+              "title": "Case handoffs",
+              "paragraphs": [
+                "I defined requirements for integrating with the business process management (BPM) system to route cases and process verification results.",
+                "The web and mobile system supported case assignment by area and field verification."
+              ]
+            },
+            {
+              "id": "contribution",
+              "title": "Workflows and BPM requirements",
+              "paragraphs": [
+                "I analyzed how the Call Center, Field Admin and Field Visit teams handed off cases for verification."
+              ],
+              "deliverablesTitle": "Deliverables",
+              "deliverables": [
+                "I mapped business and system flows for case assignment, on-site verification, daily reporting and document management.",
+                "In the functional specification document (FSD), I documented business rules, processing logic, API mapping and exception handling."
+              ]
+            },
+            {
+              "id": "evidence",
+              "title": "Teams and tasks",
+              "paragraphs": [
+                "Three teams were involved in case handoffs. The four tasks below describe what the system needed to support."
+              ],
+              "limitsLabel": "Scope and limits",
+              "limits": "My BPM work here covers integration requirements only. Implementation details, internal statuses and case data are omitted."
+            }
+          ],
+          "diagram": {
+            "teams": [
+              "Call Center",
+              "Field Admin",
+              "Field Visit"
+            ],
+            "scopes": [
+              "Case assignment",
+              "On-site verification",
+              "Daily reporting",
+              "Document management"
+            ],
+            "teamsHeading": "Participating teams",
+            "scopesHeading": "Work in scope",
+            "caption": "Three teams and four tasks from my CV. The diagram does not assign tasks to teams or specify a handoff order.",
+            "alt": "Call Center, Field Admin and Field Visit are shown together. The four work areas are case assignment, on-site verification, daily reporting and document management."
+          }
+        },
+        "grit-ai": {
+          "metaTitle": "GRIT.AI — Dao The Vinh",
+          "metaDescription": "GRIT.AI is my personal project for tracking class attendance. What should happen to the student record and photos when a student cancels a scan?",
+          "backToProjects": "All projects",
+          "tocLabel": "Contents",
+          "tocToggleLabel": "Contents",
+          "header": {
+            "typeBadge": "Personal project",
+            "title": "GRIT.AI",
+            "subtitle": "What should the system keep when a student cancels a scan halfway through?",
+            "facts": [
+              {
+                "label": "Project type",
+                "value": "Personal project"
+              },
+              {
+                "label": "Role",
+                "value": "Business Analyst & Product Owner"
+              },
+              {
+                "label": "Period",
+                "value": "Sep 2026 – Present"
+              }
+            ]
+          },
+          "nextProject": {
+            "label": "Back to projects",
+            "title": "All projects",
+            "href": "/#projects"
+          },
+          "contactCtaLabel": "Contact",
+          "sections": [
+            {
+              "id": "context",
+              "title": "Attendance by class session",
+              "paragraphs": [
+                "GRIT.AI lets students check in using face recognition and helps instructors track attendance by class session.",
+                "When a student confirms cancellation, the camera stops. Consider an incomplete new registration with saved photos and an attendance history. Once the checks succeed, the system keeps the record and history and clears the photos from the incomplete scan."
+              ]
+            },
+            {
+              "id": "walkthrough",
+              "title": "How GRIT.AI works"
+            },
+            {
+              "id": "contribution",
+              "title": "My role in GRIT.AI",
+              "paragraphs": [
+                "On GRIT.AI, I wrote specifications and coordinated AI coding tools.",
+                "I split cancellation into two decisions. Should the system keep or delete the student record? Should it keep or clear the saved photos?"
+              ],
+              "deliverablesTitle": "Deliverables",
+              "deliverables": [
+                "A specification for canceling an incomplete face registration.",
+                "A decision table covering four cases and a sample acceptance criterion for a student with attendance history."
+              ]
+            },
+            {
+              "id": "evidence",
+              "title": "When should the record be kept?",
+              "paragraphs": [
+                "Confirming cancellation stops the camera. What happens to the record and photos depends on the type of scan, the saved photos and the student’s academic history."
+              ],
+              "limitsLabel": "Limits of the evidence",
+              "limits": "The table describes expected behavior. It contains no student records or production measurements."
+            }
+          ],
+          "walkthrough": {
+            "title": "How GRIT.AI works",
+            "caption": "Product walkthrough",
+            "limits": "The opening laptop and phone clips come from separate recordings. They do not establish that the devices captured the same transaction at the same time. The edited video cannot establish actual processing speed.",
+            "subtitlesLabel": "Subtitles",
+            "subtitleLabels": {
+              "vi": "Vietnamese",
+              "en": "English"
+            },
+            "transcriptToggleLabel": "Video transcript",
+            "playbackError": "The video couldn’t play. You can retry or read the transcript.",
+            "retryLabel": "Retry",
+            "decisionPrompt": "Read the decision table",
+            "decisionHref": "#evidence",
+            "sessionLabel": "Session"
+          },
+          "decisionMatrix": {
+            "title": "Student records and photos after a canceled face scan",
+            "columns": {
+              "id": "Case",
+              "condition": "Condition",
+              "record": "Student record",
+              "photos": "Photos and actions"
+            },
+            "priorityNote": "Case D takes priority if safety checks cannot be completed. Keep the record and all photos unchanged, show an error and let the student retry cancellation.",
+            "rows": [
+              {
+                "id": "A",
+                "condition": "The student resumed a scan, or no photo has ever been saved for this record.",
+                "record": "Keep the record.",
+                "photos": "Clear any photos from the incomplete scan. If none were saved, there is nothing to clear."
+              },
+              {
+                "id": "B",
+                "condition": "A new registration has saved photos but is incomplete. The student has attendance history, an attendance score or enrollment in at least two classes.",
+                "record": "Keep the record and its academic history.",
+                "photos": "Clear the incomplete scan’s photos."
+              },
+              {
+                "id": "C",
+                "condition": "A new registration has saved photos but is incomplete. The student has no attendance history, no attendance score and enrollment in fewer than two classes.",
+                "record": "Delete the record.",
+                "photos": "Clear the incomplete scan’s photos."
+              },
+              {
+                "id": "D",
+                "condition": "The record lookup fails or the system cannot verify that deletion is safe.",
+                "record": "Leave the record unchanged.",
+                "photos": "Leave all photos unchanged. Show an error and let the student retry cancellation."
+              }
+            ],
+            "closing": "Check the record and photos separately in each case. For D, also check that the student can retry cancellation."
+          },
+          "acceptanceExample": {
+            "rowId": "B",
+            "title": "Sample acceptance criterion for case B",
+            "given": "A student has an incomplete new registration with saved photos and an existing attendance history.",
+            "when": "The student confirms cancellation and the system completes the required checks successfully.",
+            "then": "The record and attendance history remain intact. The system clears the photos from the incomplete scan.",
+            "note": "This example is derived from the business rule. It does not report an executed test.",
+            "labels": {
+              "given": "Given",
+              "when": "When",
+              "then": "Then"
+            }
+          }
+        }
+      },
+      "notFound": {
+        "metaTitle": "Page not found — Dao The Vinh",
+        "metaDescription": "Return to Dao The Vinh’s homepage or browse his Business Analyst projects.",
+        "code": "404",
+        "title": "Page not found",
+        "message": "The page at this address is unavailable. You can return home or browse my projects.",
+        "homeCta": "Go to homepage",
+        "projectsCta": "View projects"
+      }
+    },
+    "vi": {
+      "meta": {
+        "lang": "vi",
+        "localeLabel": "Tiếng Việt",
+        "siteName": "Dao The Vinh",
+        "homeTitle": "Dao The Vinh — Business Analyst · Digital Banking, AI và Data",
+        "homeDescription": "Tìm hiểu cách Dao The Vinh phân tích đăng ký vay và xác minh tại hiện trường ở SmartSotek, cùng dự án cá nhân về điểm danh theo ca học.",
+        "ogTitle": "Dao The Vinh",
+        "ogSubtitle": "Business Analyst",
+        "ogTopics": "Digital Banking · AI · Data"
+      },
+      "skipLink": "Bỏ qua điều hướng",
+      "brand": "Dao The Vinh",
+      "nav": {
+        "ariaLabel": "Điều hướng chính",
+        "menuOpen": "Mở menu",
+        "menuClose": "Đóng menu",
+        "items": {
+          "projects": "Dự án",
+          "experience": "Kinh nghiệm",
+          "skills": "Năng lực",
+          "education": "Học vấn",
+          "contact": "Liên hệ"
+        }
+      },
+      "langSwitch": {
+        "ariaLabel": "Chọn ngôn ngữ",
+        "en": "Tiếng Anh",
+        "vi": "Tiếng Việt"
+      },
+      "hero": {
+        "role": "Business Analyst",
+        "name": "Dao The Vinh",
+        "topics": "Digital Banking · AI · Data",
+        "intro": "Tôi phân tích yêu cầu đăng ký vay và viết đặc tả chức năng cho ứng dụng ngân hàng số.",
+        "portraitAlt": "Chân dung Dao The Vinh",
+        "portraitFallback": "DTV",
+        "portraitFallbackAriaHidden": true,
+        "primaryCta": "Xem dự án",
+        "secondaryCta": "Xem CV (PDF, EN)",
+        "secondaryCtaMeta": "PDF tiếng Anh"
+      },
+      "projectsSection": {
+        "number": "01",
+        "title": "Dự án",
+        "lead": "Hai dự án tại SmartSotek tập trung vào đăng ký vay và xác minh tại hiện trường, còn GRIT.AI là dự án cá nhân của tôi.",
+        "viewCaseStudy": "Xem chi tiết dự án",
+        "readMoreAriaPrefix": "Đọc bài viết về",
+        "items": {
+          "mobile-customer-app": {
+            "badge": "Đăng ký vay",
+            "title": "Mobile Customer App",
+            "summary": "Tôi dựng prototype trên Visily và viết đặc tả chức năng (FSD) cho phần đăng ký vay.",
+            "ctaLabel": "Xem phân tích đăng ký vay"
+          },
+          "mobile-field-system": {
+            "badge": "Xác minh tại hiện trường",
+            "title": "Mobile Field System",
+            "summary": "Tôi phân tích việc bàn giao hồ sơ xác minh và xác định yêu cầu tích hợp BPM.",
+            "ctaLabel": "Xem quy trình xác minh"
+          },
+          "grit-ai": {
+            "typeLabel": "Dự án cá nhân",
+            "title": "GRIT.AI",
+            "summary": "GRIT.AI giúp sinh viên điểm danh bằng khuôn mặt và giảng viên theo dõi chuyên cần theo ca học.",
+            "ctaLabel": "Xem bài phân tích và demo",
+            "question": "Hủy khi đang chụp có đồng nghĩa với xóa hồ sơ sinh viên?"
+          }
+        }
+      },
+      "experienceSection": {
+        "number": "02",
+        "title": "Kinh nghiệm",
+        "company": "SmartSotek Company Limited",
+        "role": "IT Business Analyst",
+        "period": "08/2025 – 03/2026",
+        "teamLabel": "Nhóm 5 người",
+        "summary": "Tôi thu thập yêu cầu, mô tả luồng nghiệp vụ và luồng hệ thống, rồi viết đặc tả chức năng.",
+        "noteSingleRole": "Tôi tham gia cả hai dự án ngân hàng trong cùng một vị trí IT Business Analyst tại SmartSotek.",
+        "projectLinks": [
+          {
+            "label": "Mobile Customer App",
+            "href": "/vi/projects/mobile-customer-app/"
+          },
+          {
+            "label": "Mobile Field System",
+            "href": "/vi/projects/mobile-field-system/"
+          }
+        ]
+      },
+      "skillsSection": {
+        "number": "03",
+        "title": "Năng lực",
+        "pillars": [
+          {
+            "title": "Digital Banking",
+            "description": "Tôi phân tích cách khách hàng đăng ký vay và cách các nhóm bàn giao hồ sơ xác minh.",
+            "evidenceLinkLabel": "Xem hai bài ngân hàng",
+            "evidenceHref": "#projects",
+            "toolsLine": "Draw.io · Visily · Lark"
+          },
+          {
+            "title": "AI",
+            "description": "Tôi dùng AI để hỗ trợ khai thác yêu cầu và soạn tài liệu. Trong GRIT.AI, tôi viết đặc tả và điều phối các công cụ lập trình AI.",
+            "evidenceLinkLabel": "Xem vai trò của tôi trong GRIT.AI",
+            "evidenceHref": "/vi/projects/grit-ai/#contribution",
+            "toolsLine": "Claude Code · Codex"
+          },
+          {
+            "title": "Data",
+            "description": "Trong Mobile Customer App, tôi hỗ trợ Senior BA phân tích lược đồ cơ sở dữ liệu và lập ERD.",
+            "evidenceLinkLabel": "Đọc về phần hỗ trợ ERD",
+            "evidenceHref": "/vi/projects/mobile-customer-app/#contribution",
+            "toolsLine": "SQL · ERD · DBeaver"
+          }
+        ],
+        "toolsLabel": "Công cụ và phương pháp"
+      },
+      "educationSection": {
+        "number": "04",
+        "title": "Học vấn",
+        "university": {
+          "name": "Trường Đại học Thương mại (TMU)",
+          "major": "Phân tích kinh doanh trong môi trường số",
+          "period": "09/2024 – nay (theo CV 11/2026)",
+          "gpa": "3.23/4.00",
+          "scholarship": "Học bổng dành cho Top 10 sinh viên xuất sắc",
+          "courseworkLabel": "Học phần liên quan",
+          "coursework": [
+            "Python",
+            "Hệ thống thông tin quản lý",
+            "Hệ thống cơ sở dữ liệu",
+            "Phân tích dữ liệu"
+          ]
+        },
+        "trainingLabel": "Đào tạo",
+        "training": [
+          {
+            "name": "AI for Business Analyst (AI4BA)",
+            "period": "05/2025 – 06/2026",
+            "description": "Thực hành dùng AI để khai thác yêu cầu, viết đặc tả, soạn ca kiểm thử và quản lý thay đổi."
+          },
+          {
+            "name": "Business Analysis Academy",
+            "program": "IT Business Analysis",
+            "period": "02/2025 – 06/2025",
+            "description": "Thực hành mô hình hóa quy trình, viết use case và user story, thiết kế wireframe và truy vấn SQL."
+          }
+        ],
+        "certificationsLabel": "Chứng nhận",
+        "certifications": [
+          "MOS 2019",
+          "Business Analyst Foundation"
+        ],
+        "activitiesSummary": "Hoạt động sinh viên và tình nguyện",
+        "activities": [
+          {
+            "name": "TTP Life Coaching",
+            "role": "Thành viên nhóm tư vấn",
+            "period": "07/2024 – 01/2026",
+            "description": "Tôi tham gia chương trình hướng nghiệp cho 1.000+ học sinh THPT. Tôi cùng tổ chức và hướng dẫn học sinh tại 5+ workshop trực tuyến."
+          },
+          {
+            "name": "Ban Chấp hành Hội Sinh viên Khoa Toán kinh tế",
+            "period": "10/2024 – 10/2025",
+            "description": "Tôi cùng tổ chức các sự kiện học thuật, trong đó có một hội thảo thu hút 300+ sinh viên."
+          }
+        ]
+      },
+      "contactSection": {
+        "number": "05",
+        "title": "Liên hệ",
+        "lead": "Bạn muốn trao đổi về một dự án hoặc vị trí Business Analyst? Hãy gửi email cho tôi.",
+        "emailLabel": "Email",
+        "copyButton": "Sao chép email",
+        "copyingLabel": "Đang sao chép…",
+        "copiedLabel": "Đã sao chép",
+        "copyErrorFallback": "Hãy chọn địa chỉ email và sao chép thủ công.",
+        "linkedinLabel": "LinkedIn",
+        "githubLabel": "GitHub",
+        "cvLinkLabel": "Xem CV (PDF, EN)",
+        "backToTop": "Về đầu trang"
+      },
+      "footer": {
+        "line": "Dao The Vinh · Business Analyst",
+        "copyright": "© Dao The Vinh"
+      },
+      "projectPages": {
+        "mobile-customer-app": {
+          "metaTitle": "Mobile Customer App — Dao The Vinh",
+          "metaDescription": "Tôi mô tả cách dùng prototype Visily và đặc tả chức năng để làm rõ yêu cầu đăng ký vay tại SmartSotek.",
+          "backToProjects": "Tất cả dự án",
+          "tocLabel": "Mục lục",
+          "tocToggleLabel": "Mục lục",
+          "header": {
+            "typeBadge": "Dự án tại công ty",
+            "title": "Mobile Customer App",
+            "subtitle": "Tôi đã chuyển yêu cầu đăng ký vay thành prototype và đặc tả chức năng như thế nào?",
+            "facts": [
+              {
+                "label": "Công ty",
+                "value": "SmartSotek Company Limited"
+              },
+              {
+                "label": "Vị trí",
+                "value": "IT Business Analyst"
+              },
+              {
+                "label": "Thời gian làm việc",
+                "value": "08/2025 – 03/2026"
+              },
+              {
+                "label": "Quy mô nhóm",
+                "value": "5 người"
+              }
+            ]
+          },
+          "nextProject": {
+            "label": "Dự án tiếp theo",
+            "title": "Mobile Field System",
+            "href": "/vi/projects/mobile-field-system/"
+          },
+          "contactCtaLabel": "Liên hệ",
+          "sections": [
+            {
+              "id": "context",
+              "title": "Phạm vi đăng ký vay",
+              "paragraphs": [
+                "Tôi dùng prototype để mô tả thao tác đăng ký vay và đặc tả chức năng để giải thích cách hệ thống xử lý dữ liệu.",
+                "Ứng dụng hỗ trợ khoản vay từ eKYC đến tất toán. Tôi tham gia phân tích phần đăng ký vay."
+              ]
+            },
+            {
+              "id": "contribution",
+              "title": "Phần việc và tài liệu của tôi",
+              "paragraphs": [
+                "Ở phần đăng ký vay, tôi hỗ trợ Senior BA phân tích lược đồ cơ sở dữ liệu và lập sơ đồ thực thể – liên kết (ERD).",
+                "Tôi thu thập yêu cầu từ các bên liên quan, mô tả luồng nghiệp vụ và cách ứng dụng trao đổi dữ liệu với hệ thống phía sau."
+              ],
+              "deliverablesTitle": "Đầu ra công việc",
+              "deliverables": [
+                "Tôi dựng wireframe và prototype trên Visily để minh họa cách khách hàng tương tác với bốn chức năng đăng ký vay.",
+                "Trong đặc tả chức năng (FSD), tôi mô tả quy tắc nghiệp vụ, logic xử lý, ánh xạ API, kiểm tra dữ liệu và xử lý ngoại lệ."
+              ]
+            },
+            {
+              "id": "evidence",
+              "title": "Bốn chức năng",
+              "paragraphs": [
+                "Tôi dùng bốn chức năng dưới đây để minh họa phạm vi của prototype đăng ký vay."
+              ],
+              "limitsLabel": "Phạm vi minh họa",
+              "limits": "Tôi hỗ trợ Senior BA trong phần phân tích dữ liệu. Bài viết không hiển thị giao diện nội bộ, lược đồ thực tế hay dữ liệu khách hàng."
+            }
+          ],
+          "diagram": {
+            "center": "Đăng ký vay",
+            "branches": [
+              "Chọn sản phẩm",
+              "Thông tin khách hàng",
+              "Thiết lập khoản vay",
+              "Tải tài liệu"
+            ],
+            "caption": "Bốn chức năng theo CV. Các nhánh không biểu thị thứ tự màn hình.",
+            "mobileListHeading": "Các chức năng đăng ký vay",
+            "alt": "Đăng ký vay gồm chọn sản phẩm, thông tin khách hàng, thiết lập khoản vay và tải tài liệu."
+          }
+        },
+        "mobile-field-system": {
+          "metaTitle": "Mobile Field System — Dao The Vinh",
+          "metaDescription": "Cách tôi phân tích bàn giao hồ sơ giữa ba nhóm và xác định yêu cầu tích hợp BPM để điều phối hồ sơ và xử lý kết quả xác minh.",
+          "backToProjects": "Tất cả dự án",
+          "tocLabel": "Mục lục",
+          "tocToggleLabel": "Mục lục",
+          "header": {
+            "typeBadge": "Dự án tại công ty",
+            "title": "Mobile Field System",
+            "subtitle": "Khi các nhóm bàn giao hồ sơ xác minh, việc tích hợp BPM cần hỗ trợ những gì?",
+            "facts": [
+              {
+                "label": "Công ty",
+                "value": "SmartSotek Company Limited"
+              },
+              {
+                "label": "Vị trí",
+                "value": "IT Business Analyst"
+              },
+              {
+                "label": "Thời gian làm việc",
+                "value": "08/2025 – 03/2026"
+              },
+              {
+                "label": "Quy mô nhóm",
+                "value": "5 người"
+              }
+            ]
+          },
+          "nextProject": {
+            "label": "Dự án tiếp theo",
+            "title": "GRIT.AI",
+            "href": "/vi/projects/grit-ai/"
+          },
+          "contactCtaLabel": "Liên hệ",
+          "sections": [
+            {
+              "id": "context",
+              "title": "Bàn giao hồ sơ",
+              "paragraphs": [
+                "Tôi xác định yêu cầu tích hợp với hệ thống quản lý quy trình nghiệp vụ (BPM) để điều phối hồ sơ và xử lý kết quả xác minh.",
+                "Hệ thống web và di động hỗ trợ phân hồ sơ theo khu vực và xác minh tại hiện trường."
+              ]
+            },
+            {
+              "id": "contribution",
+              "title": "Quy trình và yêu cầu BPM",
+              "paragraphs": [
+                "Tôi phân tích cách Call Center, Field Admin và Field Visit bàn giao hồ sơ xác minh."
+              ],
+              "deliverablesTitle": "Đầu ra công việc",
+              "deliverables": [
+                "Tôi thiết kế luồng nghiệp vụ và luồng hệ thống cho việc phân công, xác minh tại chỗ, báo cáo hằng ngày và quản lý tài liệu.",
+                "Trong đặc tả chức năng (FSD), tôi ghi lại quy tắc nghiệp vụ, logic xử lý, ánh xạ API và cách xử lý ngoại lệ."
+              ]
+            },
+            {
+              "id": "evidence",
+              "title": "Các nhóm và nghiệp vụ",
+              "paragraphs": [
+                "Ba nhóm cùng tham gia bàn giao hồ sơ. Bốn nghiệp vụ bên dưới mô tả phạm vi hệ thống cần hỗ trợ."
+              ],
+              "limitsLabel": "Phạm vi minh họa",
+              "limits": "Phần tôi trình bày về BPM chỉ gồm yêu cầu tích hợp. Bài viết không mô tả triển khai, trạng thái nội bộ hay dữ liệu hồ sơ."
+            }
+          ],
+          "diagram": {
+            "teams": [
+              "Call Center",
+              "Field Admin",
+              "Field Visit"
+            ],
+            "scopes": [
+              "Phân công hồ sơ",
+              "Xác minh tại chỗ",
+              "Báo cáo hằng ngày",
+              "Quản lý tài liệu"
+            ],
+            "teamsHeading": "Các nhóm tham gia",
+            "scopesHeading": "Phạm vi công việc",
+            "caption": "Ba nhóm và bốn nghiệp vụ theo CV. Sơ đồ không quy định thứ tự bàn giao hay phân việc cho từng nhóm.",
+            "alt": "Ba nhóm tham gia là Call Center, Field Admin và Field Visit. Bốn phạm vi gồm phân công hồ sơ, xác minh tại chỗ, báo cáo hằng ngày và quản lý tài liệu."
+          }
+        },
+        "grit-ai": {
+          "metaTitle": "GRIT.AI — Dao The Vinh",
+          "metaDescription": "GRIT.AI là dự án cá nhân về điểm danh theo ca học. Khi sinh viên hủy chụp, hệ thống cần xử lý hồ sơ và ảnh như thế nào?",
+          "backToProjects": "Tất cả dự án",
+          "tocLabel": "Mục lục",
+          "tocToggleLabel": "Mục lục",
+          "header": {
+            "typeBadge": "Dự án cá nhân",
+            "title": "GRIT.AI",
+            "subtitle": "Khi sinh viên hủy chụp giữa chừng, hệ thống cần giữ lại những gì?",
+            "facts": [
+              {
+                "label": "Loại dự án",
+                "value": "Dự án cá nhân"
+              },
+              {
+                "label": "Vai trò",
+                "value": "Business Analyst & Product Owner"
+              },
+              {
+                "label": "Thời gian",
+                "value": "09/2026 – nay"
+              }
+            ]
+          },
+          "nextProject": {
+            "label": "Về danh sách dự án",
+            "title": "Tất cả dự án",
+            "href": "/vi/#projects"
+          },
+          "contactCtaLabel": "Liên hệ",
+          "sections": [
+            {
+              "id": "context",
+              "title": "Điểm danh theo ca học",
+              "paragraphs": [
+                "GRIT.AI giúp sinh viên điểm danh bằng khuôn mặt và giảng viên theo dõi chuyên cần theo ca học.",
+                "Khi sinh viên xác nhận hủy đăng ký khuôn mặt, camera dừng chụp. Ví dụ, một sinh viên đang đăng ký mới, đã lưu một phần ảnh và có lịch sử điểm danh. Sau khi xác minh thành công, hệ thống giữ hồ sơ cùng lịch sử và dọn ảnh chụp dở."
+              ]
+            },
+            {
+              "id": "walkthrough",
+              "title": "Cách GRIT.AI hoạt động"
+            },
+            {
+              "id": "contribution",
+              "title": "Vai trò của tôi trong GRIT.AI",
+              "paragraphs": [
+                "Trong GRIT.AI, tôi viết đặc tả và điều phối các công cụ lập trình AI.",
+                "Tôi tách việc hủy đăng ký thành hai quyết định. Hệ thống cần giữ hay xóa hồ sơ sinh viên? Những ảnh đã lưu cần được giữ nguyên hay dọn đi?"
+              ],
+              "deliverablesTitle": "Đầu ra công việc",
+              "deliverables": [
+                "Đặc tả cách xử lý khi hủy đăng ký khuôn mặt đang dở.",
+                "Bảng quyết định gồm bốn trường hợp và ví dụ tiêu chí nghiệm thu cho hồ sơ đã có lịch sử điểm danh."
+              ]
+            },
+            {
+              "id": "evidence",
+              "title": "Khi nào cần giữ hồ sơ?",
+              "paragraphs": [
+                "Khi sinh viên xác nhận hủy, camera dừng chụp. Cách xử lý hồ sơ và ảnh phụ thuộc vào lần quét, ảnh đã lưu và dữ liệu học tập."
+              ],
+              "limitsLabel": "Giới hạn dẫn chứng",
+              "limits": "Bảng mô tả hành vi mong đợi. Ví dụ không sử dụng hồ sơ sinh viên hay số liệu vận hành."
+            }
+          ],
+          "walkthrough": {
+            "title": "Cách GRIT.AI hoạt động",
+            "caption": "Video minh họa sản phẩm",
+            "limits": "Hai cảnh mở đầu trên laptop và điện thoại đến từ hai nguồn ghi hình riêng. Các cảnh này không chứng minh hai thiết bị ghi lại cùng một giao dịch vào cùng thời điểm. Video đã qua biên tập nên không dùng để đo tốc độ xử lý thực tế.",
+            "subtitlesLabel": "Phụ đề",
+            "subtitleLabels": {
+              "vi": "Tiếng Việt",
+              "en": "Tiếng Anh"
+            },
+            "transcriptToggleLabel": "Bản chép lời video",
+            "playbackError": "Không phát được video. Bạn có thể thử lại hoặc đọc bản chép lời.",
+            "retryLabel": "Thử lại",
+            "decisionPrompt": "Đọc bảng quyết định",
+            "decisionHref": "#evidence",
+            "sessionLabel": "Phiên"
+          },
+          "decisionMatrix": {
+            "title": "Xử lý hồ sơ và ảnh khi hủy đăng ký khuôn mặt",
+            "columns": {
+              "id": "Nhánh",
+              "condition": "Điều kiện",
+              "record": "Hồ sơ sinh viên",
+              "photos": "Ảnh và thao tác"
+            },
+            "priorityNote": "Ưu tiên D nếu hệ thống chưa thể xác minh an toàn. Giữ nguyên hồ sơ và toàn bộ ảnh, báo lỗi và cho phép thử hủy lại.",
+            "rows": [
+              {
+                "id": "A",
+                "condition": "Sinh viên đang quét tiếp hoặc hồ sơ chưa từng lưu ảnh.",
+                "record": "Giữ hồ sơ.",
+                "photos": "Dọn ảnh chụp dở nếu có. Nếu chưa lưu ảnh thì không cần dọn."
+              },
+              {
+                "id": "B",
+                "condition": "Đăng ký mới đã lưu ảnh nhưng chưa hoàn tất. Sinh viên có lịch sử điểm danh, có điểm chuyên cần hoặc đã ghi danh từ hai lớp trở lên.",
+                "record": "Giữ hồ sơ và dữ liệu học tập.",
+                "photos": "Dọn ảnh chụp dở."
+              },
+              {
+                "id": "C",
+                "condition": "Đăng ký mới đã lưu ảnh nhưng chưa hoàn tất. Sinh viên chưa có lịch sử điểm danh, chưa có điểm chuyên cần và ghi danh dưới hai lớp.",
+                "record": "Xóa hồ sơ.",
+                "photos": "Dọn ảnh chụp dở."
+              },
+              {
+                "id": "D",
+                "condition": "Tra cứu hồ sơ gặp lỗi hoặc hệ thống chưa thể xác minh việc xóa là an toàn.",
+                "record": "Giữ nguyên hồ sơ.",
+                "photos": "Giữ nguyên toàn bộ ảnh. Báo lỗi và cho sinh viên thử hủy lại."
+              }
+            ],
+            "closing": "Hãy đối chiếu riêng hồ sơ và ảnh ở từng nhánh. Với D, kiểm tra thêm khả năng thử hủy lại."
+          },
+          "acceptanceExample": {
+            "rowId": "B",
+            "title": "Ví dụ tiêu chí nghiệm thu cho nhánh B",
+            "given": "Một sinh viên đang đăng ký mới, đã lưu một phần ảnh và đã có lịch sử điểm danh.",
+            "when": "Sinh viên xác nhận hủy và hệ thống xác minh thành công các điều kiện cần kiểm tra.",
+            "then": "Hệ thống giữ nguyên hồ sơ và lịch sử điểm danh, đồng thời dọn ảnh chụp dở.",
+            "note": "Ví dụ này được biên soạn từ quy tắc nghiệp vụ, không phải báo cáo đã chạy kiểm thử.",
+            "labels": {
+              "given": "Điều kiện",
+              "when": "Sự kiện",
+              "then": "Kết quả mong đợi"
+            }
+          }
+        }
+      },
+      "notFound": {
+        "metaTitle": "Không tìm thấy trang — Dao The Vinh",
+        "metaDescription": "Quay về trang chủ của Dao The Vinh hoặc xem các dự án phân tích nghiệp vụ.",
+        "code": "404",
+        "title": "Không tìm thấy trang",
+        "message": "Địa chỉ này không dẫn đến trang nào. Bạn có thể về trang chủ hoặc xem các dự án của tôi.",
+        "homeCta": "Về trang chủ",
+        "projectsCta": "Xem dự án"
+      }
+    }
+  }
+}

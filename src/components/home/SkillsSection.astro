@@ -1,0 +1,37 @@
+---
+import type { LocalizedSiteContent } from '@models/schema';
+interface Props { section: LocalizedSiteContent['skillsSection']; locale: LocalizedSiteContent['meta']['lang'] }
+const { section } = Astro.props;
+---
+<section id="skills" class="container section" tabindex="-1">
+  <h2 class="section-heading">
+    <span class="section-number" aria-hidden="true">{section.number}</span>
+    <span class="section-title">{section.title}</span>
+  </h2>
+  {section.pillars.map(skill => (
+    <div class="pillar prose">
+      <h3>{skill.title}</h3>
+      <p>{skill.description}</p>
+      <dl>
+        <dt>{section.toolsLabel}</dt>
+        <dd>{skill.toolsLine}</dd>
+      </dl>
+      <a href={skill.evidenceHref}>{skill.evidenceLinkLabel}</a>
+    </div>
+  ))}
+</section>
+
+<style>
+  @layer components {
+    .pillar + .pillar { margin-top: var(--s7); }
+    p, dl { margin-top: var(--s3); }
+    dl {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: var(--s1) var(--s3);
+    }
+    dt { font: var(--type-meta); color: var(--muted); }
+    a { margin-top: var(--s2); min-width: 44px; max-width: 100%; scroll-margin-block-end: var(--s2); }
+  }
+</style>

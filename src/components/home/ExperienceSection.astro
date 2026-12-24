@@ -1,0 +1,29 @@
+---
+import type { LocalizedSiteContent } from '@models/schema';
+interface Props { section: LocalizedSiteContent['experienceSection']; locale: LocalizedSiteContent['meta']['lang'] }
+const { section } = Astro.props;
+---
+<section id="experience" class="container section" tabindex="-1">
+  <h2 class="section-heading">
+    <span class="section-number" aria-hidden="true">{section.number}</span>
+    <span class="section-title">{section.title}</span>
+  </h2>
+  <div class="prose">
+    <h3>{section.company}</h3>
+    <p class="meta num">{section.role} <span>· {section.period}</span> <span>· {section.teamLabel}</span></p>
+    <p>{section.summary}</p>
+    <div class="links">
+      {section.projectLinks.map(({ label, href }) => <a href={href}>{label}</a>)}
+    </div>
+  </div>
+</section>
+
+<style>
+  @layer components {
+    h3 { text-wrap: balance; }
+    .meta { margin-block: var(--s3); font: var(--type-nav); color: var(--deep); }
+    .meta span { display: inline-block; }
+    .links { display: flex; flex-wrap: wrap; gap: 0 var(--s6); margin-top: var(--s2); }
+    a { min-width: 44px; max-width: 100%; scroll-margin-block-end: var(--s2); }
+  }
+</style>

@@ -1,0 +1,158 @@
+{
+  "header": {
+    "name": "Dao The Vinh",
+    "role": "Business Analyst",
+    "email": "daothevinh17102020@gmail.com",
+    "linkedinUrl": "https://www.linkedin.com/in/thevinhdao27/",
+    "githubUrl": "https://github.com/daothevinh17102020-pixel",
+    "githubLabel": "GitHub"
+  },
+  "summary": "Business Analyst with experience in digital banking, requirements analysis, business process modeling and functional documentation. I work with stakeholders in Agile/Scrum teams and use wireframes, UML and SQL to connect user needs with system behavior. My goal is to grow into a Senior IT Business Analyst role by aligning technical decisions with business needs.",
+  "workExperience": [
+    {
+      "company": "SmartSotek Company Limited",
+      "role": "IT Business Analyst",
+      "startMonth": "2025-08",
+      "endMonth": "2026-03",
+      "teamSize": 5,
+      "tools": [
+        "Draw.io",
+        "Visily",
+        "Lark",
+        "DBeaver"
+      ],
+      "period": "08/2025 – 03/2026",
+      "projects": [
+        {
+          "title": "Mobile Customer App",
+          "description": "A digital banking app supporting the loan lifecycle from eKYC to settlement.",
+          "responsibilities": [
+            "Gathered requirements from stakeholders and analyzed loan registration workflows.",
+            "Designed business, system and mobile UI flows to align the app with backend and integrated systems.",
+            "Created wireframes and interactive prototypes in Visily for product selection, customer details, loan setup and document uploads.",
+            "Wrote functional specifications covering business rules, process flows, processing logic, API mapping, data validation and exception handling.",
+            "Assisted senior BAs with entity relationship diagrams (ERDs) and database schema analysis."
+          ]
+        },
+        {
+          "title": "Mobile Field System",
+          "description": "A web and mobile system for area-based case allocation and field verification, integrated with a business process management (BPM) system.",
+          "responsibilities": [
+            "Analyzed verification workflows and case handoffs across the Call Center, Field Admin and Field Visit teams.",
+            "Designed business processes and system workflows for case assignment, on-site verification, daily reporting and document management.",
+            "Defined BPM integration requirements for automated case routing and processing verification results.",
+            "Documented business rules, processing flows and logic, API mapping, data validation and exception handling in functional specifications."
+          ]
+        }
+      ]
+    }
+  ],
+  "technologiesAndTools": [
+    {
+      "title": "Business Analysis",
+      "items": [
+        "Requirements analysis and documentation (FSDs, use cases, user stories)",
+        "Business process modeling (BPMN, UML)",
+        "Wireframing and prototyping"
+      ]
+    },
+    {
+      "title": "Harness Engineering",
+      "items": [
+        "Prompt and context engineering",
+        "Custom AI agents",
+        "AI-assisted requirements elicitation and SRS/PRD drafting",
+        "AI coding agents (Claude Code, Codex)"
+      ]
+    },
+    {
+      "title": "Data Analysis",
+      "items": [
+        "SQL",
+        "ERDs",
+        "Database fundamentals"
+      ]
+    },
+    {
+      "title": "Tools",
+      "items": [
+        "Jira",
+        "Lark",
+        "Confluence",
+        "Draw.io",
+        "Microsoft Visio",
+        "Figma",
+        "Visily",
+        "Claude Code",
+        "Codex",
+        "Postman",
+        "DBeaver",
+        "DataGrip",
+        "GitHub"
+      ]
+    }
+  ],
+  "education": {
+    "university": {
+      "name": "Thuongmai University (TMU)",
+      "major": "Business Analytics in Digital Environment",
+      "period": "Sep 2024 – Present",
+      "gpa": "3.23/4.00",
+      "scholarship": "Academic Scholarship for Top 10 Excellent Students",
+      "coursework": [
+        "Python",
+        "Management Information Systems",
+        "Database Systems",
+        "Data Analytics"
+      ],
+      "highlights": [
+        "Recognized as an Outstanding Youth Union Member in consecutive academic years.",
+        "Led academic project teams, coordinated members’ work and delivered presentations."
+      ]
+    },
+    "training": [
+      {
+        "name": "AI for Business Analyst (AI4BA)",
+        "period": "05/2025 – 06/2026",
+        "highlights": [
+          "Configured AI workflows for business analysis using custom skills, cross-review by multiple agents and automation.",
+          "Practiced requirements elicitation, BPMN 2.0, ERDs, sequence diagrams, URD, BRD, PRD and SRS drafting, and prototyping with Figma MCP and HTML.",
+          "Used AI to generate test cases and manage change requests."
+        ]
+      },
+      {
+        "name": "Business Analysis Academy",
+        "program": "IT Business Analysis",
+        "period": "02/2025 – 06/2025",
+        "highlights": [
+          "Studied the software development life cycle and the elicitation, analysis and management of functional and non-functional requirements.",
+          "Modeled processes in BPMN 2.0, wrote use cases and user stories with acceptance criteria, and created activity, sequence and entity relationship diagrams.",
+          "Managed backlog items in Jira, designed wireframes and wrote SQL queries for database analysis and system integration."
+        ]
+      }
+    ]
+  },
+  "activities": [
+    {
+      "name": "TTP Life Coaching",
+      "role": "Advisory Team Member",
+      "period": "07/2024 – 01/2026",
+      "highlights": [
+        "Participated in a nonprofit program that helped 1,000+ high school students explore universities and majors.",
+        "Helped organize and guide students in 5+ online workshops. Created and published content on career choices and entrance exam preparation."
+      ]
+    },
+    {
+      "name": "Executive Committee – Student Association, Faculty of Economic Mathematics",
+      "period": "10/2024 – 10/2025",
+      "highlights": [
+        "Helped organize academic events, including the seminar “Learning – Research – Preparing for the Future”, which drew 300+ students and connected them with speakers, lecturers and industry representatives.",
+        "Worked with other committee members on communications and event coordination."
+      ]
+    }
+  ],
+  "certifications": [
+    "MOS 2019",
+    "Business Analyst Foundation"
+  ]
+}

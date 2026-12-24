@@ -1,0 +1,92 @@
+---
+import type { ProjectPages } from '@models/schema';
+
+interface Props {
+  diagram: ProjectPages['mobile-field-system']['diagram'];
+}
+
+const { diagram } = Astro.props;
+const teamIcon = 'M12.5 5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM5 16v-2a5 5 0 0 1 10 0v2ZM3.5 8.5a2 2 0 0 1 0-4m13 4a2 2 0 0 0 0-4M1 15v-1a3 3 0 0 1 2.5-3m15.5 4v-1a3 3 0 0 0-2.5-3';
+const scopeIcons = [
+  'M7 4h10M7 10h10M7 16h10M3 4h.5M3 10h.5M3 16h.5',
+  'M8 3H4v15h12V3h-4M8 2h4v3H8zM7 11l2 2 4-4',
+  'M4 2h8l4 4v12H4zM12 2v4h4M7 15v-3m3 3V9m3 6v-4',
+  'M2 5a1 1 0 0 1 1-1h5l2 2h7a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z',
+];
+const groups = [
+  { heading: diagram.teamsHeading, labels: diagram.teams, icons: diagram.teams.map(() => teamIcon), className: 'teams' },
+  { heading: diagram.scopesHeading, labels: diagram.scopes, icons: scopeIcons, className: 'scopes' },
+];
+---
+
+<figure>
+  <div class="frame list">
+    {groups.map(({ heading, labels, className }) => (
+      <div class={className}>
+        <p>{heading}</p>
+        <ul>{labels.map(label => <li>{label}</li>)}</ul>
+      </div>
+    ))}
+  </div>
+  <div class="frame map" role="img" aria-label={diagram.alt}>
+    {groups.map(({ heading, labels, icons, className }) => (
+      <div class={className}>
+        <p>{heading}</p>
+        <div class="labels">
+          {labels.map((label, index) => (
+            <div class="item">
+              <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20"
+                fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d={icons[index]} vector-effect="non-scaling-stroke" />
+              </svg>
+              <span>{label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+  <figcaption>{diagram.caption}</figcaption>
+</figure>
+
+<style>
+  @layer components {
+    figure { container-type: inline-size; }
+    .map { display: none; }
+    .frame {
+      padding: var(--s4);
+      border-radius: var(--radius-media);
+      background: var(--panel);
+      color: var(--ink);
+      font: 600 1rem/1.625rem var(--font-sans);
+    }
+    p { margin-block-end: var(--s2); font: var(--type-meta); }
+    ul { padding-inline-start: var(--s5); }
+    li + li { margin-block-start: var(--s2); }
+    li::marker { color: var(--accent-ink); }
+    svg { flex: none; color: var(--accent-ink); stroke-width: var(--artifact-stroke); }
+    .scopes {
+      margin-block-start: var(--s4);
+      padding-block-start: var(--s4);
+      border-block-start: var(--hairline) solid var(--rule);
+    }
+    figcaption { margin-block-start: var(--s3); color: var(--muted); font: var(--type-meta); font-weight: 400; }
+
+    @media (min-width: 640px) {
+      @container (min-width: 30rem) {
+        .list { display: none; }
+        .map { display: block; padding: var(--s6); }
+        p { margin-block-end: var(--s3); }
+        .labels {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: var(--s3);
+        }
+        .teams .labels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .item { display: flex; align-items: flex-start; gap: var(--s2); }
+        svg { margin-block-start: calc((1.625rem - 20px) / 2); }
+        .scopes { margin-block-start: var(--s6); padding-block-start: var(--s6); }
+      }
+    }
+  }
+</style>

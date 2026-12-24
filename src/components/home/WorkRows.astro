@@ -1,0 +1,31 @@
+---
+interface Props { rows: readonly { label: string; value: string | readonly string[] }[] }
+const { rows } = Astro.props;
+---
+<dl class="work-rows">
+  {rows.map(({ label, value }) => (
+    <div>
+      <dt>{label}</dt>
+      <dd>{typeof value === 'string' ? value : <ul>{value.map(item => <li>{item}</li>)}</ul>}</dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  @layer components {
+    dl { container-type: inline-size; }
+    div {
+      display: grid;
+      gap: var(--s1);
+      border-top: var(--hairline) solid var(--rule);
+      padding-block: var(--s3);
+    }
+    dt { color: var(--muted); font: var(--type-meta); }
+    dd { color: var(--ink); font: 400 1rem/1.625rem var(--font-sans); }
+    li + li { margin-top: var(--s3); }
+    li::marker { color: var(--accent-ink); }
+    @container (min-width: 28rem) {
+      div { grid-template-columns: 8rem minmax(0, 1fr); gap: var(--s4); }
+    }
+  }
+</style>

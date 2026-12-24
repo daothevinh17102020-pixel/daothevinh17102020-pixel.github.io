@@ -1,0 +1,105 @@
+---
+import type { Locale, ProjectPages, ProjectSlug } from '@models/schema';
+import { getHomePath } from '@/i18n/routes';
+interface Props { page: ProjectPages[ProjectSlug]; locale: Locale; back?: boolean }
+const { page, locale, back } = Astro.props;
+const { header } = page;
+---
+{back ? (
+  <a href={getHomePath(locale) + '#projects'} data-back-to-projects>
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10H3m6-6-6 6 6 6" /></svg>
+    {page.backToProjects}
+  </a>
+) : (
+  <>
+    <div>
+      <p class="badge">{header.typeBadge}</p>
+      <h1>{header.title}</h1>
+    </div>
+    <p class="subtitle">{header.subtitle}</p>
+    <dl>
+      {header.facts.slice(0, 3).map(({ label, value }) => (
+        <div><dt>{label}</dt><dd class="num">{value}</dd></div>
+      ))}
+    </dl>
+  </>
+)}
+
+<script>
+  import type { ProjectSlug } from '@models/schema';
+
+  type CardOrigin = { home: string; path: string; slug: ProjectSlug; top: number };
+  const back = document.querySelector<HTMLAnchorElement>('[data-back-to-projects]');
+  if (back) {
+    const key = 'portfolio:card';
+    const home = back.pathname;
+    const slug = back.closest<HTMLElement>('[data-project]')?.dataset.project;
+    const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+    const matches = (value: unknown): value is CardOrigin => {
+      if (!value || typeof value !== 'object' || !slug) return false;
+      const item = value as Partial<CardOrigin> & { returning?: boolean };
+      return item.returning === undefined && item.home === home && item.path === location.pathname &&
+        item.slug === slug && Number.isFinite(item.top);
+    };
+
+    // History traversal reuses this entry. A new visit must come from its own home page.
+    let cardOrigin: CardOrigin | undefined;
+    if (navigation?.type === 'back_forward' && matches(history.state?.cardOrigin)) {
+      cardOrigin = history.state.cardOrigin;
+    }
+    try {
+      const pending = sessionStorage.getItem(key);
+      sessionStorage.removeItem(key);
+      if (pending && document.referrer && !location.hash && navigation?.type === 'navigate') {
+        const referrer = new URL(document.referrer);
+        const item: unknown = JSON.parse(pending);
+        if (referrer.origin === location.origin && referrer.pathname === home && matches(item)) {
+          cardOrigin = item;
+          history.replaceState({ ...history.state, cardOrigin }, '');
+        }
+      }
+    } catch { /* The localized link remains usable when storage is blocked. */ }
+
+    // Preserve the originating card across new fragment entries.
+    window.addEventListener('hashchange', () => {
+      if (!cardOrigin) return;
+      try {
+        history.replaceState({ ...history.state, cardOrigin }, '');
+      } catch { /* The current article still has the originating card. */ }
+    });
+    back.addEventListener('click', event => {
+      if (!cardOrigin || event.defaultPrevented || event.button !== 0 || event.ctrlKey ||
+          event.metaKey || event.altKey || event.shiftKey || (back.target && back.target !== '_self')) return;
+      try {
+        sessionStorage.setItem(key, JSON.stringify({ ...cardOrigin, returning: true }));
+      } catch { /* Let the link navigate normally. */ }
+    });
+  }
+</script>
+
+<style>
+  @layer components {
+    a {
+      display: inline-flex;
+      gap: var(--s2);
+      min-block-size: 44px;
+      min-inline-size: 44px;
+      align-items: center;
+      justify-self: start;
+      font: var(--type-nav);
+    }
+    a svg { flex: none; }
+    .badge { font: var(--type-meta); color: var(--deep); margin-bottom: var(--s3); }
+    .subtitle { text-wrap: balance; color: var(--muted); font: var(--type-lead); }
+    dl {
+      display: grid;
+      gap: var(--s3);
+      background: var(--panel);
+      border-block: 1px solid var(--rule);
+      padding: var(--s4);
+    }
+    dt { color: var(--muted); font: var(--type-meta); margin-bottom: var(--s1); }
+    dd { font: 400 1rem/1.625rem var(--font-sans); font-variant-numeric: tabular-nums; text-wrap: pretty; }
+    /* layout.css supplies the shared 38/34/28 split above 768px. */
+  }
+</style>

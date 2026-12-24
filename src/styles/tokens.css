@@ -1,0 +1,157 @@
+@layer tokens, base, layout, components, motion;
+
+@layer tokens {
+  :root {
+    --bg: #FFFFFF;
+    --panel: #FAFAFA;
+    --raised: #F5F5F5;
+    --soft: #FFF3EC;
+    --ink: #0A0A0A;
+    --muted: #525252;
+    --accent: #FB6A1A;
+    --accent-hover: #FF853E;
+    --accent-pressed: #EF6012;
+    --accent-ink: #C2410C;
+    --deep: #9A340A;
+    --rule: #E5E5E5;
+    --control: #737373;
+    --focus: #005A89;
+    --error: #B42318;
+
+    --font-sans: 'Open Sans', system-ui, sans-serif;
+    --font-mono: 'Open Sans', system-ui, sans-serif;
+    --type-name: 700 2.375rem/2.875rem var(--font-sans);
+    --hero-role-size: clamp(1.5rem, 5vw + 0.5rem, 1.75rem);
+    --type-role: 700 var(--hero-role-size)/calc(var(--hero-role-size) + 0.5rem) var(--font-sans);
+    --type-title: 700 2rem/2.5625rem var(--font-sans);
+    --h2-line: 2.25rem;
+    --type-h2: 700 1.75rem/var(--h2-line) var(--font-sans);
+    --type-h3: 600 1.3125rem/1.8125rem var(--font-sans);
+    --type-lead: 400 1.0625rem/1.6875rem var(--font-sans);
+    --type-body: 400 1rem/1.625rem var(--font-sans);
+    --type-nav: 600 0.9375rem/1.375rem var(--font-sans);
+    --type-meta: 600 0.875rem/1.3125rem var(--font-sans);
+
+    --s1: 4px;
+    --s2: 8px;
+    --s3: 12px;
+    --s4: 16px;
+    --s5: 20px;
+    --s6: 24px;
+    --s7: 32px;
+    --s8: 40px;
+    --s9: 48px;
+    --s10: 64px;
+    --s11: 80px;
+    --s12: 96px;
+
+    --hero-stroke: 3px;
+    --artifact-stroke: 1.5px;
+    --hairline: 1px;
+    --project-space: var(--s7);
+    --hero-portrait: clamp(72px, 20vw + 8px, 80px);
+    --hero-padding-top: var(--s6);
+    --hero-padding-bottom: var(--s8);
+
+    --radius-node: 8px;
+    --radius-button: 10px;
+    --radius-menu: 12px;
+    --radius-media: 16px;
+    --radius-pill: 999px;
+    --r-btn: var(--radius-button);
+    --r-panel: var(--radius-media);
+    --r-menu: var(--radius-menu);
+    --r-portrait: var(--radius-media);
+    --r-pill: var(--radius-pill);
+    --shadow-menu: 0 12px 32px rgb(0 0 0 / 24%);
+
+    --maxw: 1120px;
+    --measure: 68ch;
+    --toc-w: 220px;
+    --container-page: var(--maxw);
+    --container-prose: var(--measure);
+    --container-toc: var(--toc-w);
+    --container-intro: 52ch;
+    --header-min-h: 64px;
+    --header-h: var(--header-min-h);
+    --gutter: var(--s4);
+    --grid-gap: var(--s3);
+    --columns: 4;
+    --section-gap: var(--s10);
+
+    --z-base: 0;
+    --z-toc: 10;
+    --z-header: 20;
+    --z-menu: 30;
+    --z-skip: 40;
+
+    --duration-link: 120ms;
+    --duration-press: 140ms;
+    --duration-nav: 160ms;
+    --duration-portrait: 280ms;
+    --t-fast: var(--duration-press);
+    --t-link: var(--duration-link);
+    --t-card: var(--duration-nav);
+    --t-bar: var(--duration-portrait);
+    --t-diagram: 0ms;
+    --ease-out: ease-out;
+  }
+
+  @media (min-width: 480px) {
+    :root {
+      --hero-portrait: 112px;
+      --gutter: var(--s6);
+      --grid-gap: var(--s4);
+    }
+  }
+
+  @media (min-width: 768px) {
+    :root {
+      /* D04: interpolate from 800 to 1440px across both grid layouts. */
+      --hero-portrait: clamp(224px, 12.5vw + 124px, 304px);
+      --hero-padding-top: clamp(40px, 3.75vw + 10px, 64px);
+      --hero-padding-bottom: clamp(40px, 1.25vw + 30px, 48px);
+      --hero-name-size: clamp(3rem, 2.5vw + 1.75rem, 4rem);
+      --hero-role-size: clamp(2rem, 0.9375vw + 1.53125rem, 2.375rem);
+      --type-name: 700 var(--hero-name-size)/calc(var(--hero-name-size) + 0.625rem) var(--font-sans);
+      --type-role: 700 var(--hero-role-size)/calc(var(--hero-role-size) + 0.625rem) var(--font-sans);
+      --type-hero-lead: 400 clamp(1.125rem, 0.3125vw + 0.96875rem, 1.25rem)/clamp(1.8125rem, 0.46875vw + 1.578125rem, 2rem) var(--font-sans);
+      --type-title: 700 2.625rem/3.25rem var(--font-sans);
+      --h2-line: 2.625rem;
+      --type-h2: 700 2rem/var(--h2-line) var(--font-sans);
+      --type-h3: 600 1.375rem/1.875rem var(--font-sans);
+      --type-lead: 400 1.125rem/1.8125rem var(--font-sans);
+      --type-body: 400 1.0625rem/1.75rem var(--font-sans);
+      --header-min-h: 72px;
+      --gutter: clamp(32px, 2.5vw + 12px, 48px);
+      --grid-gap: var(--s5);
+      --columns: 8;
+      --section-gap: var(--s11);
+    }
+  }
+
+  @media (min-width: 1100px) {
+    :root {
+      --type-title: 700 3.125rem/3.75rem var(--font-sans);
+      --h2-line: 3rem;
+      --type-h2: 700 2.375rem/var(--h2-line) var(--font-sans);
+      --type-h3: 600 1.5rem/2rem var(--font-sans);
+      --type-lead: 400 1.25rem/2rem var(--font-sans);
+      --type-body: 400 1.125rem/1.875rem var(--font-sans);
+      --type-nav: 600 1rem/1.5rem var(--font-sans);
+      --header-min-h: 76px;
+      --grid-gap: var(--s6);
+      --columns: 12;
+      --section-gap: var(--s12);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --duration-link: 0ms;
+      --duration-press: 0ms;
+      --duration-nav: 0ms;
+      --duration-portrait: 0ms;
+    }
+  }
+}

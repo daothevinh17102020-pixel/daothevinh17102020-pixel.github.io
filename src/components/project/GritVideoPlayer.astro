@@ -1,0 +1,134 @@
+---
+import type { GritPage, Locale, TranscriptSession } from '@models/schema';
+
+interface Props {
+  locale: Locale;
+  walkthrough: GritPage['walkthrough'];
+  transcript: readonly TranscriptSession[];
+}
+
+const { walkthrough, transcript } = Astro.props;
+---
+
+<div class="walkthrough" data-grit-video>
+  <figure>
+    <video controls playsinline preload="none" poster="/media/grit-ai-poster.jpg" aria-label={walkthrough.caption}>
+      <source src="/media/grit-ai-walkthrough.mp4" type="video/mp4" />
+      <track kind="captions" srclang="vi" src="/media/grit-ai-vi.vtt"
+        label={walkthrough.subtitleLabels.vi} />
+      <track kind="captions" srclang="en" src="/media/grit-ai-en.vtt"
+        label={walkthrough.subtitleLabels.en} />
+    </video>
+    <figcaption>{walkthrough.caption}</figcaption>
+  </figure>
+  <p class="limits">{walkthrough.limits}</p>
+  <p class="playback-message" role="alert" data-playback-message={walkthrough.playbackError}></p>
+  <div class="playback-actions" data-playback-actions hidden>
+    <button type="button" data-video-retry>{walkthrough.retryLabel}</button>
+    <a href={walkthrough.decisionHref}>{walkthrough.decisionPrompt}</a>
+  </div>
+  <details data-history-key="grit-transcript">
+    <summary>{walkthrough.transcriptToggleLabel}</summary>
+    <div class="transcript">
+      {transcript.map(session => (
+        <div class="session">
+          <h3 class="num">{walkthrough.sessionLabel} {session.session}</h3>
+          {session.paragraphs.map(text => <p>{text}</p>)}
+          {session.session === '06' && <p>{session.note}</p>}
+        </div>
+      ))}
+    </div>
+  </details>
+  <script is:inline>
+    {
+      const details = document.currentScript.previousElementSibling;
+      if (performance.getEntriesByType?.('navigation')?.[0]?.type === 'back_forward' &&
+          history.state?.openDetails?.[details.dataset.historyKey] === true) {
+        details.open = true;
+      }
+    }
+  </script>
+</div>
+
+<script>
+  for (const player of document.querySelectorAll('[data-grit-video]')) {
+    const video = player.querySelector('video');
+    const message = player.querySelector<HTMLElement>('[data-playback-message]');
+    const actions = player.querySelector<HTMLElement>('[data-playback-actions]');
+    const retry = player.querySelector<HTMLButtonElement>('[data-video-retry]');
+    if (!video || !message || !actions || !retry) continue;
+
+    const showError = () => {
+      message.textContent = message.dataset.playbackMessage ?? '';
+      actions.hidden = false;
+    };
+    // A failed caption track should not trigger a video reload prompt.
+    video.addEventListener('error', showError);
+    video.querySelector('source')?.addEventListener('error', showError);
+    if (video.error || video.networkState === video.NETWORK_NO_SOURCE) showError();
+    video.addEventListener('playing', () => {
+      if (actions.contains(document.activeElement)) video.focus({ preventScroll: true });
+      actions.hidden = true;
+      message.textContent = '';
+    });
+    retry.addEventListener('click', () => {
+      video.load();
+      video.play().catch(showError);
+    });
+  }
+</script>
+
+<style>
+  @layer components {
+    .walkthrough { font-family: var(--font-sans); }
+    video {
+      inline-size: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-media);
+      background: var(--ink);
+    }
+    video::cue {
+      font-family: 'Open Sans', system-ui, sans-serif;
+      color: var(--bg);
+      background-color: var(--ink);
+    }
+    figcaption, .limits { color: var(--muted); }
+    figcaption {
+      margin-block-start: var(--s3);
+      font: var(--type-meta);
+      font-weight: 400;
+    }
+    .limits { margin-block-start: var(--s2); }
+    .playback-message { color: var(--error); }
+    .playback-message:not(:empty) { margin-block-start: var(--s4); }
+    .playback-actions:not([hidden]) {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--s3);
+      margin-block-start: var(--s2);
+    }
+    button, a, summary { min-block-size: 44px; min-inline-size: 44px; font: var(--type-nav); }
+    button {
+      padding: var(--s2) var(--s4);
+      border: var(--hairline) solid var(--control);
+      border-radius: var(--radius-button);
+      background: var(--bg);
+    }
+    @media (hover: hover) {
+      button:hover { background: var(--raised); }
+    }
+    button:active { background: var(--soft); }
+    a { display: inline-flex; align-items: center; }
+    details { margin-block-start: var(--s4); border-block: var(--hairline) solid var(--rule); }
+    summary { padding-block: var(--s3); }
+    .transcript {
+      display: grid;
+      gap: var(--s4);
+      margin-top: var(--s3);
+      padding-block-end: var(--s4);
+    }
+    .session { display: grid; gap: var(--s2); }
+    h3 { font: var(--type-meta); }
+  }
+</style>

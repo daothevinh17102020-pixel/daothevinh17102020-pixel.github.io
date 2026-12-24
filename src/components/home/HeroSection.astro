@@ -1,0 +1,161 @@
+---
+import type { LocalizedSiteContent } from '@models/schema';
+import { getPublicCvHref } from '../contact/public-cv';
+interface Props { hero: LocalizedSiteContent['hero'] }
+const { hero } = Astro.props;
+const cvHref = getPublicCvHref();
+const [first, ...rest] = hero.topics.split(' · ');
+---
+<div class="container hero">
+  <p class="role">{hero.role}</p>
+  <h1>{hero.name}</h1>
+  <p class="topics">{first}{rest.map(topic => <span> · {topic}</span>)}</p>
+  <div class="portrait">
+    <span aria-hidden={hero.portraitFallbackAriaHidden}>{hero.portraitFallback}</span>
+    <img src="/images/portrait.jpg" width="760" height="950" alt={hero.portraitAlt} fetchpriority="high" />
+    <noscript><span class="static-photo" role="img" aria-label={hero.portraitAlt}></span></noscript>
+    <i class="motion-bar" aria-hidden="true"></i>
+  </div>
+  <div class="intro">
+    <p>{hero.intro}</p>
+    <div class="actions">
+      <a href="#projects" class="primary">
+        <span class="motion-press" aria-hidden="true"></span>
+        <span>{hero.primaryCta}</span>
+        <svg class="motion-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"
+          stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10h14m-6-6 6 6-6 6" />
+        </svg>
+      </a>
+      {cvHref && (
+        <a href={cvHref} type="application/pdf" hreflang="en">
+          <span class="motion-press" aria-hidden="true"></span>
+          <span>{hero.secondaryCta}</span>
+        </a>
+      )}
+    </div>
+  </div>
+</div>
+
+<script>
+  const photo = document.querySelector<HTMLImageElement>('.hero .portrait img');
+  if (photo) {
+    const updatePortrait = () => {
+      photo.parentElement?.toggleAttribute('data-portrait-ready', photo.naturalWidth > 0);
+    };
+    if (photo.complete) updatePortrait();
+    else {
+      photo.addEventListener('load', updatePortrait, { once: true });
+      photo.addEventListener('error', updatePortrait, { once: true });
+    }
+  }
+</script>
+
+<style>
+  @layer components {
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) var(--hero-portrait);
+      grid-template-areas: "role photo" "topics photo" "name name" "intro intro";
+      column-gap: var(--grid-gap);
+    }
+    .role { grid-area: role; align-self: end; color: var(--deep); font: var(--type-role); }
+    h1 { grid-area: name; margin-top: var(--s4); }
+    .topics { grid-area: topics; margin-top: var(--s2); font: var(--type-meta); }
+    .topics span { white-space: nowrap; }
+    .intro { grid-area: intro; min-width: 0; }
+    .intro::before {
+      content: "";
+      display: block;
+      margin-block: var(--s4);
+    }
+    .intro p { color: var(--muted); font: var(--type-lead); max-width: var(--container-intro); }
+    .portrait {
+      grid-area: photo;
+      position: relative;
+      display: grid;
+      place-items: center;
+      place-self: center;
+      width: 100%;
+      aspect-ratio: 4/5;
+      background: var(--soft);
+      border: var(--hairline) solid var(--rule);
+      border-radius: var(--radius-media);
+      color: var(--deep);
+      font: var(--type-h3);
+      overflow: hidden;
+    }
+    img, .static-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    noscript { position: absolute; inset: 0; }
+    .static-photo { background: url('/images/portrait.jpg') center / cover; }
+    img { visibility: hidden; }
+    [data-portrait-ready] img { visibility: visible; }
+    .motion-bar {
+      position: absolute;
+      bottom: 0;
+    }
+    .actions {
+      margin-top: var(--s6);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--s3);
+    }
+    a {
+      position: relative;
+      isolation: isolate;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--s2);
+      max-width: 100%;
+      padding: var(--s3) var(--s5);
+      min-height: var(--s9);
+      font: var(--type-nav);
+      background: var(--bg);
+      color: var(--ink);
+      border: var(--hairline) solid var(--control);
+      border-radius: var(--radius-button);
+      text-align: center;
+      text-decoration: none;
+    }
+    a > span { min-width: 0; }
+    a svg { flex: none; }
+    a.primary { background: var(--accent); border-color: var(--accent-ink); }
+    @media (hover: hover) {
+      a:hover { background: var(--raised); }
+      a.primary:hover { background: var(--accent-hover); }
+    }
+    .motion-press {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      border-radius: inherit;
+      background: var(--soft);
+    }
+    .primary .motion-press { background: var(--accent-pressed); }
+    @media (width < 480px) {
+      .actions { display: grid; grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (min-width: 768px) {
+      .hero {
+        /* Center the text as a group when the portrait is taller. */
+        grid-template-areas: ". photo" "role photo" "name photo" "topics photo" "intro photo" ". photo";
+        grid-template-rows: 1fr repeat(4, auto) 1fr;
+        grid-template-columns: calc((100% + var(--grid-gap)) * 5 / 8 - var(--grid-gap)) minmax(0, 1fr);
+      }
+      h1, .topics { margin-top: var(--s3); }
+      .topics { font: 600 1.125rem/1.875rem var(--font-sans); }
+    }
+    @media (min-width: 1100px) {
+      .hero {
+        grid-template-columns: calc((100% + var(--grid-gap)) * 7 / 12 - var(--grid-gap)) minmax(0, 1fr);
+      }
+    }
+  }
+</style>

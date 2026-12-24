@@ -1,0 +1,62 @@
+---
+import type { Locale, ProjectPages, ProjectSlug } from '@models/schema';
+import CaseStudyHeader from '@components/project/CaseStudyHeader.astro';
+import CaseStudyToc from '@components/project/CaseStudyToc.astro';
+import CaseStudyBody from '@components/project/CaseStudyBody.astro';
+import CaseStudyFooter from '@components/project/CaseStudyFooter.astro';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  locale: Locale;
+  slug: ProjectSlug;
+  page: ProjectPages[ProjectSlug];
+  skipLink?: string;
+  ogImage?: `/og/${string}`;
+}
+
+const { locale, slug, page, skipLink, ogImage } = Astro.props;
+// Page entries own the video inside CaseStudyBody. Only the fallback receives it here.
+const hasBody = Astro.slots.has('default');
+const hasWalkthrough = !hasBody && slug === 'grit-ai' && Astro.slots.has('video');
+---
+
+<BaseLayout
+  locale={locale}
+  title={page.metaTitle}
+  description={page.metaDescription}
+  pageType="project"
+  skipLink={skipLink}
+  ogImage={ogImage}
+>
+  <slot name="header" slot="header" />
+  <article class="container case-layout" data-project={slug}>
+    <header class="case-intro">
+      <slot name="back">
+        <CaseStudyHeader {page} {locale} back />
+      </slot>
+      <slot name="intro">
+        <CaseStudyHeader {page} {locale} />
+      </slot>
+    </header>
+
+    <div class="case-toc">
+      <slot name="toc">
+        <CaseStudyToc {page} {hasWalkthrough} />
+      </slot>
+    </div>
+
+    <div class="case-prose">
+      {hasBody ? <slot /> : (
+        <CaseStudyBody {page} {hasWalkthrough}>
+          <slot name="diagram" slot="diagram" />
+          <slot name="video" slot="video" />
+          <slot name="decision-matrix" slot="decision-matrix" />
+        </CaseStudyBody>
+      )}
+      <slot name="next">
+        <CaseStudyFooter {page} />
+      </slot>
+    </div>
+  </article>
+  <slot name="footer" slot="footer" />
+</BaseLayout>

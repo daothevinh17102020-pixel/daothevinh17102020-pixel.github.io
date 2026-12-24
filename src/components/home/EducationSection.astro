@@ -1,0 +1,63 @@
+---
+import type { LocalizedSiteContent } from '@models/schema';
+
+interface Props { section: LocalizedSiteContent['educationSection'] }
+const { section } = Astro.props;
+const school = section.university;
+---
+<section id="education" class="container section" tabindex="-1">
+  <h2 class="section-heading">
+    <span class="section-number" aria-hidden="true">{section.number}</span>
+    <span class="section-title">{section.title}</span>
+  </h2>
+  <div class="group prose">
+    <h3>{school.name.replace(' (TMU)', '\u00a0(TMU)')}</h3>
+    <p class="period num">{school.period}</p>
+    <p>{school.major}</p>
+    <p><strong class="num">GPA {school.gpa}</strong> · {school.scholarship}</p>
+  </div>
+  <div class="group prose">
+    <h3>{section.trainingLabel}</h3>
+    {section.training.map(item => (
+      <div class="entry">
+        <h4>{item.name}{'program' in item && ' · ' + item.program}</h4>
+        <p class="period num">{item.period}</p>
+        <p>{item.description}</p>
+      </div>
+    ))}
+  </div>
+  <div class="group prose">
+    <h3>{section.certificationsLabel}</h3>
+    <p>{section.certifications.join(' · ')}</p>
+  </div>
+  <details class="group prose">
+    <summary>{section.activitiesSummary}</summary>
+    {section.activities.map(item => (
+      <div class="entry">
+        <h3>{item.name}</h3>
+        {'role' in item && <p>{item.role}</p>}
+        <p class="period num">{item.period}</p>
+        <p>{item.description}</p>
+      </div>
+    ))}
+  </details>
+</section>
+
+<style>
+  @layer components {
+    .group + .group, .entry + .entry { margin-top: var(--s7); }
+    h3, h4 { text-wrap: balance; }
+    h3, details[open] > summary { margin-bottom: var(--s3); }
+    .period { font: var(--type-meta); color: var(--muted); margin-block: var(--s2); }
+    h4 { font-weight: 600; }
+    summary {
+      width: fit-content;
+      min-height: 44px;
+      padding-block: var(--s3);
+      scroll-margin-block-end: var(--s2);
+      font: var(--type-nav);
+      color: var(--accent-ink);
+    }
+    summary:focus-visible { color: var(--deep); }
+  }
+</style>

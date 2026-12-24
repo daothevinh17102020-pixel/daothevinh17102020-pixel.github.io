@@ -1,0 +1,56 @@
+@layer motion {
+  /* Only decorative layers move. Content and hit areas stay in place. */
+  .motion-arrow {
+    display: inline-block;
+    transition: transform var(--t-card) var(--ease-out);
+  }
+
+  .motion-press, .motion-menu, .motion-underline {
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--duration-nav) var(--ease-out);
+  }
+
+  .motion-press { transition-duration: var(--t-fast); }
+  .motion-underline { transition-duration: var(--t-link); }
+
+  :is(a, button):active .motion-press,
+  [aria-expanded="true"] .motion-menu,
+  a:focus-visible .motion-underline {
+    opacity: 1;
+  }
+
+  .case-toc a::before {
+    transition: opacity var(--duration-nav) var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    a:hover .motion-underline { opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    a:focus-visible .motion-arrow { transform: translateX(3px); }
+
+    @media (hover: hover) {
+      a:hover .motion-arrow { transform: translateX(3px); }
+    }
+
+    [data-portrait-ready] .motion-bar {
+      transform-origin: left;
+      animation: portrait-bar var(--t-bar) var(--ease-out);
+    }
+
+    @keyframes portrait-bar {
+      from { transform: scaleX(0.875); }
+      to { transform: scaleX(1); }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none;
+      transition: none;
+      scroll-behavior: auto;
+    }
+  }
+}

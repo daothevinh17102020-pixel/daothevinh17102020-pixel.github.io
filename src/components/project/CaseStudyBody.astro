@@ -1,0 +1,36 @@
+---
+import type { ProjectPages, ProjectSlug } from '@models/schema';
+import WorkRows from '../home/WorkRows.astro';
+interface Props { page: ProjectPages[ProjectSlug]; hasWalkthrough?: boolean }
+// A forwarded slot can exist even when its parent received no video.
+const { page, hasWalkthrough = Astro.slots.has('video') } = Astro.props;
+const isGritPage = 'decisionMatrix' in page;
+const sections = page.sections.filter(section => section.id !== 'walkthrough' || hasWalkthrough);
+---
+{sections.map(section => (
+  <section class="case-section">
+    <h2 id={section.id} tabindex="-1">{section.title}</h2>
+    {section.id === 'walkthrough' ? <slot name="video" /> : (
+      <>
+        {section.paragraphs.map(text => <p>{text}</p>)}
+        {section.id === 'contribution' && (
+          <WorkRows rows={[{ label: section.deliverablesTitle, value: section.deliverables }]} />
+        )}
+        {section.id === 'evidence' && (
+          <>
+            {isGritPage ? <slot name="decision-matrix" /> : <slot name="diagram" />}
+            <p class="limits"><strong>{section.limitsLabel}</strong>{section.limits}</p>
+          </>
+        )}
+      </>
+    )}
+  </section>
+))}
+
+<style>
+  @layer components {
+    h2, .case-section :global(h3) { text-wrap: balance; }
+    .limits { background: var(--panel); border-inline-start: 3px solid var(--accent-ink); padding: var(--s4); }
+    .limits strong { display: block; font-weight: 600; margin-bottom: var(--s1); }
+  }
+</style>

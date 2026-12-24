@@ -1,0 +1,121 @@
+---
+import type { LocalizedSiteContent } from '@models/schema';
+import { person } from '@content/facts';
+import { getPublicCvHref } from './public-cv';
+interface Props { content: LocalizedSiteContent; home?: boolean }
+const { content: { contactSection: contact, footer }, home } = Astro.props;
+const cvHref = getPublicCvHref();
+---
+<footer data-contact>
+  <div class="container section">
+    <h2 id="contact" class="section-heading" tabindex="-1">
+      {home && <span class="section-number" aria-hidden="true">{contact.number}</span>}
+      <span class="section-title">{contact.title}</span>
+    </h2>
+    <p>{contact.lead}</p>
+    <a class="contact-action email" href={'mailto:' + person.email} aria-label={contact.emailLabel + ' ' + person.email}>
+      <span class="motion-press" aria-hidden="true"></span>{person.email}
+    </a>
+    <div class="secondary-actions">
+      <button class="contact-action" hidden type="button" data-copying={contact.copyingLabel} data-copied={contact.copiedLabel}
+        data-failed={contact.copyErrorFallback}><span class="motion-press" aria-hidden="true"></span>{contact.copyButton}</button>
+      <a class="contact-action" href={person.linkedinUrl}><span class="motion-press" aria-hidden="true"></span>{contact.linkedinLabel}</a>
+    </div>
+    <div role="status" aria-live="polite" aria-atomic="true"></div>
+    <div class="channels">
+      <a href={person.githubUrl}>{contact.githubLabel}</a>
+      {cvHref && <a href={cvHref} type="application/pdf" hreflang="en">{contact.cvLinkLabel}</a>}
+    </div>
+    <div class="end">
+      <span>{footer.line}</span>
+      <a href="#top">{contact.backToTop} <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" stroke="currentColor"
+          stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 17V3m-6 6 6-6 6 6" />
+        </svg></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const band = document.querySelector<HTMLElement>('[data-contact]')!;
+  const copy = band.querySelector<HTMLButtonElement>('button[data-copying]')!;
+  const email = band.querySelector<HTMLAnchorElement>('a[href^="mailto:"]')!;
+  const status = band.querySelector<HTMLElement>('[role="status"]')!;
+  let reset: number;
+  copy.addEventListener('click', async () => {
+    if (copy.hasAttribute('aria-disabled')) return;
+    clearTimeout(reset);
+    // Keep keyboard focus on the button while the clipboard request is pending.
+    copy.setAttribute('aria-disabled', 'true');
+    status.textContent = copy.dataset.copying!;
+    try {
+      if (!navigator.clipboard?.writeText) {
+        status.textContent = copy.dataset.failed!;
+        return;
+      }
+      await navigator.clipboard.writeText(email.textContent!.trim());
+      status.textContent = copy.dataset.copied!;
+      reset = window.setTimeout(() => status.textContent = '', 2000);
+    } catch {
+      status.textContent = copy.dataset.failed!;
+    } finally {
+      copy.removeAttribute('aria-disabled');
+    }
+  });
+  copy.hidden = false;
+</script>
+
+<style>
+  @layer components {
+    footer { background: var(--soft); }
+    .section-number {
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      padding: calc(var(--s1) - 1px) calc(var(--s3) - 1px);
+    }
+    h2 { width: fit-content; }
+    h2:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    .section { padding-block: var(--s6); }
+    p { color: var(--muted); max-width: var(--measure); margin-block: var(--s4) var(--s6); }
+    .secondary-actions, .channels, .end {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--s2) var(--s6);
+      font: var(--type-nav);
+    }
+    .secondary-actions { gap: var(--s3); margin-top: var(--s3); }
+    .channels { margin-top: var(--s3); }
+    [role="status"], .end span { color: var(--muted); font: var(--type-meta); max-width: var(--measure); }
+    [role="status"]:not(:empty) { margin-top: var(--s2); }
+    a, button { max-width: 100%; min-width: 44px; scroll-margin-block-end: var(--s2); }
+    a { display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; }
+    button[aria-disabled="true"] { cursor: progress; }
+    .contact-action {
+      position: relative;
+      isolation: isolate;
+      padding: var(--s3) var(--s5);
+      min-height: var(--s9);
+      border: var(--hairline) solid var(--control);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: var(--radius-button);
+      font: var(--type-nav);
+      text-decoration: none;
+    }
+    .email {
+      overflow-wrap: anywhere;
+      user-select: all;
+      background: var(--accent);
+      border-color: var(--accent-ink);
+    }
+    .motion-press { position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: var(--soft); }
+    .email .motion-press { background: var(--accent-pressed); }
+    @media (hover: hover) {
+      .contact-action:hover { background: var(--raised); }
+      .email:hover { background: var(--accent-hover); }
+    }
+    .end { margin-top: var(--s4); justify-content: space-between; }
+    .end svg { flex-shrink: 0; }
+  }
+</style>

@@ -1,0 +1,110 @@
+---
+import type { GritPage, Locale } from '@models/schema';
+
+interface Props {
+  locale: Locale;
+  decisionMatrix: GritPage['decisionMatrix'];
+  acceptanceExample: GritPage['acceptanceExample'];
+}
+
+const { decisionMatrix, acceptanceExample } = Astro.props;
+const { title, columns, priorityNote, rows, closing } = decisionMatrix;
+const fields = ['condition', 'record', 'photos'] as const;
+const exampleSteps = ['given', 'when', 'then'] as const;
+---
+
+<div class="decision">
+  <p><strong>{priorityNote}</strong></p>
+  <table>
+    <caption>{title}</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="case-column">{columns.id}</th>
+        {fields.map(field => <th scope="col" class={field}>{columns[field]}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map(row => (
+        <tr class:list={[{ priority: row.id === 'D' }]}>
+          <th scope="row" class="case-id">{row.id}</th>
+          {fields.map(field => <td>{row[field]}</td>)}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  <div class="cards">
+    <h3 class="matrix-title">{title}</h3>
+    <ul role="list">
+      {rows.map(row => (
+        <li class:list={[{ priority: row.id === 'D' }]}>
+          <dl>
+            <div class="card-id"><dt>{columns.id}</dt><dd class="case-id">{row.id}</dd></div>
+            {fields.map(field => (
+              <div><dt>{columns[field]}</dt><dd>{row[field]}</dd></div>
+            ))}
+          </dl>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <p>{closing}</p>
+
+  <div class="example">
+    <h3>{acceptanceExample.title}</h3>
+    <dl>
+      {exampleSteps.map(step => (
+        <div><dt>{acceptanceExample.labels[step]}</dt><dd>{acceptanceExample[step]}</dd></div>
+      ))}
+    </dl>
+    <p class="example-note">{acceptanceExample.note}</p>
+  </div>
+</div>
+
+<style>
+  @layer components {
+    .decision { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+    table {
+      display: none;
+      inline-size: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+    }
+    caption, h3 { text-wrap: balance; }
+    caption, .matrix-title {
+      margin-block-end: var(--s3);
+      font: var(--type-h3);
+      text-align: start;
+    }
+    th, td {
+      padding: var(--s3);
+      border-block-end: var(--hairline) solid var(--rule);
+      text-align: start;
+      vertical-align: top;
+    }
+    th { font-weight: 600; }
+    .case-column { width: calc(3.5em + 2 * var(--s3)); }
+    .condition { width: 36%; }
+    .case-id { font-weight: 700; font-variant-numeric: tabular-nums; }
+    ul { display: grid; gap: var(--s3); list-style: none; padding: 0; }
+    li { padding: var(--s4); background: var(--panel); }
+    .priority { background: var(--soft); }
+    .card-id { display: flex; align-items: baseline; gap: var(--s2); }
+    dl { display: grid; gap: var(--s2); }
+    dt { color: var(--muted); font: var(--type-meta); }
+    .example {
+      display: grid;
+      gap: var(--s3);
+      padding: var(--s4);
+      border-inline-start: 3px solid var(--accent-ink);
+      background: var(--panel);
+    }
+    .example-note { color: var(--muted); }
+
+    @media (min-width: 640px) {
+      table { display: table; }
+      .cards { display: none; }
+    }
+  }
+</style>

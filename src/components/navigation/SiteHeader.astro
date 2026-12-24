@@ -1,0 +1,187 @@
+---
+import type { LocalizedSiteContent } from '@models/schema';
+import { getAlternatePath, getHomePath } from '@/i18n/routes';
+
+interface Props { content: LocalizedSiteContent; hasWalkthrough?: boolean }
+const { content: { nav, brand, langSwitch, meta: { lang } }, hasWalkthrough = false } = Astro.props;
+const home = getHomePath(lang);
+const path = Astro.url.pathname === home + '404/' ? home + '404.html' : Astro.url.pathname;
+const isProject = path.startsWith(home + 'projects/');
+const links = Object.entries(nav.items).map(([id, label]) => ({
+  label, href: (id === 'contact' ? '' : home) + '#' + id,
+  current: isProject && id === 'projects' ? 'page' as const : undefined,
+}));
+---
+<!-- BaseLayout places the localized skip link before this slot. -->
+<header data-site-header data-walkthrough={hasWalkthrough || undefined}>
+  <div class="container bar">
+    <a class="brand" href={home}>{brand}</a>
+    <nav class="wide" aria-label={nav.ariaLabel}>
+      {links.map(({ label, href, current }) => <a href={href} aria-current={current}>{label}</a>)}
+    </nav>
+    <nav class="languages" aria-label={langSwitch.ariaLabel}>
+      {(['vi', 'en'] as const).map(code => (
+        <a href={code === lang ? path : getAlternatePath(lang, path)}
+           hreflang={code} aria-current={code === lang ? 'page' : undefined}
+           title={langSwitch[code]}>{code.toUpperCase()}</a>
+      ))}
+    </nav>
+    <details class="compact">
+      <summary aria-controls="menu-links" data-open={nav.menuOpen} data-close={nav.menuClose}>
+        <span class="sr-only">{nav.menuOpen}</span>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+          <path d="M2 5h16M2 10h16M2 15h16" />
+          <path d="M4 4l12 12M16 4L4 16" />
+        </svg>
+      </summary>
+      <nav id="menu-links" aria-label={nav.ariaLabel}>
+        {links.map(({ label, href, current }) => <a href={href} aria-current={current}>{label}</a>)}
+      </nav>
+    </details>
+  </div>
+</header>
+
+<script>
+  import { getAlternatePath } from '../../i18n/routes';
+  const header = document.querySelector<HTMLElement>('[data-site-header]')!;
+  const menu = header.querySelector('details')!;
+  const toggle = menu.querySelector('summary')!;
+  const bar = header.querySelector<HTMLElement>('.bar')!;
+  const wide = header.querySelector<HTMLElement>('.wide')!;
+  const languages = header.querySelectorAll<HTMLAnchorElement>('a[hreflang]');
+
+  function syncLanguage() {
+    // Keep the static error-page links even when served at an arbitrary missing URL.
+    if (document.body.dataset.page === '404') return;
+    const locale = document.documentElement.lang === 'vi' ? 'vi' : 'en';
+    const hash = document.getElementById(location.hash.slice(1)) ? location.hash : '';
+    const other = getAlternatePath(locale, location.pathname, hash, header.hasAttribute('data-walkthrough'));
+    for (const link of languages) {
+      link.href = link.hreflang === locale ? location.pathname + (other.includes('#') ? hash : '') : other;
+    }
+  }
+  syncLanguage();
+  window.addEventListener('popstate', syncLanguage);
+  window.addEventListener('hashchange', syncLanguage);
+  window.addEventListener('pageshow', syncLanguage);
+
+  // BaseLayout marks the local contact anchor when it reaches the reading edge.
+  for (const nav of header.querySelectorAll('nav:not(.languages)')) {
+    const project = nav.querySelector('a[aria-current="page"]');
+    const contact = nav.querySelector('a[href="#contact"]');
+    if (project && contact) {
+      new MutationObserver(() => {
+        if (contact.hasAttribute('aria-current')) project.removeAttribute('aria-current');
+        else project.setAttribute('aria-current', 'page');
+      }).observe(contact, { attributes: true, attributeFilter: ['aria-current'] });
+    }
+  }
+
+  function syncMenu() {
+    toggle.setAttribute('aria-expanded', String(menu.open));
+    toggle.querySelector('span')!.textContent = (menu.open ? toggle.dataset.close : toggle.dataset.open)!;
+  }
+  syncMenu();
+  menu.addEventListener('toggle', syncMenu);
+  header.setAttribute('data-enhanced', '');
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      toggle.focus();
+    }
+  });
+  function dismiss(event: Event) {
+    if (menu.open && !menu.contains(event.target as Node)) menu.open = false;
+  }
+  document.addEventListener('click', dismiss);
+  document.addEventListener('focusin', dismiss);
+  menu.querySelector('nav')!.addEventListener('click', event => {
+    const link = (event.target as Element).closest('a');
+    if (!link || event.defaultPrevented || event.button !== 0 ||
+        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    menu.open = false;
+    if (link.pathname !== location.pathname) return;
+    const target = document.getElementById(link.hash.slice(1));
+    if (target) {
+      target.focus({ preventScroll: true });
+      // Wait for the closed header's ResizeObserver to update scroll-padding.
+      requestAnimationFrame(() => requestAnimationFrame(() => target.scrollIntoView()));
+    }
+  });
+
+  // Account for larger user font sizes even on desktop.
+  function fitMenu() {
+    bar.removeAttribute('data-narrow');
+    if (wide.offsetWidth && bar.scrollWidth > bar.clientWidth) bar.setAttribute('data-narrow', '');
+    if (wide.offsetWidth) menu.open = false;
+  }
+  window.addEventListener('resize', fitMenu);
+  document.fonts.ready.then(fitMenu);
+  fitMenu();
+</script>
+
+<style>
+  @layer components {
+    .bar, nav, a, summary {
+      display: flex;
+      align-items: center;
+      font: var(--type-nav);
+    }
+    .bar {
+      min-height: calc(var(--header-min-h) - 1px);
+      gap: var(--s2);
+      flex-wrap: wrap;
+    }
+    a, summary {
+      min-height: 44px;
+      min-width: 44px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .brand { margin-right: auto; font: 700 1rem/1.5rem var(--font-sans); }
+    .languages {
+      background: var(--raised);
+      border-radius: var(--radius-pill);
+      padding: var(--s1);
+      gap: var(--s1);
+      font: var(--type-meta);
+    }
+    .languages a { font: inherit; justify-content: center; border-radius: var(--radius-pill); }
+    .languages a[aria-current] {
+      background: var(--accent);
+      color: var(--ink);
+      border: 1px solid var(--accent-ink);
+    }
+    nav:not(.languages) a[aria-current], nav:not(.languages) a:focus-visible {
+      color: var(--deep);
+      text-decoration: underline 2px;
+      text-underline-offset: 6px;
+    }
+    @media (hover: hover) {
+      nav:not(.languages) a:hover { text-decoration: underline; color: var(--deep); }
+      .languages a:not([aria-current]):hover, summary:hover { background: var(--soft); }
+    }
+    summary { justify-content: center; border-radius: var(--radius-button); list-style: none; }
+    summary::-webkit-details-marker, .wide, details[open] path:first-child,
+    details:not([open]) path:last-child { display: none; }
+    .compact { display: contents; }
+    header:not([data-enhanced]):has(details[open]) { position: static; }
+    .compact[open]::details-content { flex: 1 0 100%; }
+    #menu-links {
+      flex: 1 0 100%;
+      display: grid;
+      padding: var(--s2) var(--s3);
+      max-height: 50dvh;
+      overflow-y: auto;
+      border-top: 1px solid var(--rule);
+      animation: reveal var(--duration-nav) var(--ease-out);
+    }
+    @keyframes reveal { from { opacity: 0; } to { opacity: 1; } }
+    @media (min-width: 1100px) {
+      .bar:not([data-narrow]) { flex-wrap: nowrap; gap: var(--s8); }
+      .bar:not([data-narrow]) .wide { display: flex; gap: var(--s7); }
+      .bar:not([data-narrow]) .compact { display: none; }
+      .wide a, .brand { flex-shrink: 0; }
+    }
+  }
+</style>

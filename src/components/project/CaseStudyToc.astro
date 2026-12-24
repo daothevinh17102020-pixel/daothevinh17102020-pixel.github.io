@@ -1,0 +1,191 @@
+---
+import type { ProjectPages, ProjectSlug } from '@models/schema';
+interface Props { page: ProjectPages[ProjectSlug]; hasWalkthrough?: boolean }
+const { page, hasWalkthrough = false } = Astro.props;
+const { tocLabel, tocToggleLabel } = page;
+const sections = page.sections.filter(section => section.id !== 'walkthrough' || hasWalkthrough);
+---
+<nav class="case-toc-desktop" aria-label={tocLabel}>
+  <p>{tocLabel}</p>
+  {sections.map(({ id, title }) => <a href={'#' + id}>{title}</a>)}
+</nav>
+<details class="case-toc-mobile" data-history-key="case-toc-mobile">
+  <summary>{tocToggleLabel}</summary>
+  <nav aria-label={tocLabel}>
+    {sections.map(({ id, title }) => <a href={'#' + id}>{title}</a>)}
+  </nav>
+</details>
+<script is:inline>
+  {
+    const toc = document.currentScript.previousElementSibling;
+    if (performance.getEntriesByType?.('navigation')?.[0]?.type === 'back_forward' &&
+        history.state?.openDetails?.[toc.dataset.historyKey] === true) {
+      toc.open = true;
+    }
+
+    // Both panels belong to the same entry. The transcript is parsed after the TOC.
+    const selector = 'details[data-history-key]';
+    const isRecord = value => value != null && Object.getPrototypeOf(value) === Object.prototype;
+    const savePanels = () => {
+      const state = history.state ?? {};
+      if (!isRecord(state) || !isRecord(state.openDetails ?? {})) return;
+      const openDetails = { ...state.openDetails };
+      let changed = false;
+      for (const panel of document.querySelectorAll(selector)) {
+        const key = panel.dataset.historyKey;
+        if ((openDetails[key] ?? false) === panel.open) continue;
+        openDetails[key] = panel.open;
+        changed = true;
+      }
+      if (!changed) return;
+      try {
+        history.replaceState({ ...state, openDetails }, '');
+      } catch { /* Keep native navigation usable if history writes are blocked. */ }
+    };
+
+    const saveScrollY = departingScrollY => {
+      const state = history.state ?? {};
+      if (!isRecord(state) || state.fragmentScrollY === departingScrollY) return;
+      try {
+        history.replaceState({ ...state, fragmentScrollY: departingScrollY }, '');
+      } catch { /* Keep native navigation usable if history writes are blocked. */ }
+    };
+
+    // toggle does not bubble and can arrive after a link activation.
+    document.addEventListener('toggle', event => {
+      if (event.target instanceof Element && event.target.matches(selector)) savePanels();
+    }, true);
+
+    let pendingFragmentHash = null;
+    let pendingCardOrigin = undefined;
+    let hasPendingCardOrigin = false;
+    let pendingRestoreScrollY = null;
+    document.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
+          event.shiftKey || event.altKey || !(event.target instanceof Element)) return;
+      const link = event.target.closest('a[href^="#"], a[hreflang]');
+      if (!link || (link.target && link.target !== '_self')) return;
+
+      // Closing the mobile TOC can shift the reading position.
+      const departingScrollY = window.scrollY;
+      if (toc.contains(link) && link.matches('a[href^="#"]')) toc.open = false;
+      savePanels();
+      const isSameDocFragment = link.origin === location.origin &&
+        link.pathname === location.pathname &&
+        link.search === location.search &&
+        Boolean(link.hash);
+      if (isSameDocFragment) {
+        const nextHash = link.hash;
+        const isSameHash = nextHash === location.hash;
+        if (isSameHash) {
+          if (isRecord(history.state) && Object.hasOwn(history.state, 'cardOrigin')) {
+            pendingCardOrigin = history.state.cardOrigin;
+            hasPendingCardOrigin = true;
+          } else {
+            pendingCardOrigin = undefined;
+            hasPendingCardOrigin = false;
+          }
+        } else {
+          pendingCardOrigin = undefined;
+          hasPendingCardOrigin = false;
+          // Snapshot the departing reading position on the departing entry only.
+          saveScrollY(departingScrollY);
+        }
+        pendingFragmentHash = nextHash;
+        setTimeout(() => {
+          if (pendingFragmentHash === nextHash) {
+            pendingFragmentHash = null;
+            pendingCardOrigin = undefined;
+            hasPendingCardOrigin = false;
+          }
+        }, 0);
+      }
+    });
+
+    const restoreScroll = y => {
+      if (typeof y !== 'number' || !Number.isFinite(y)) return;
+      if (Math.abs(window.scrollY - y) > 0.5) {
+        window.scrollTo({ top: y, behavior: 'instant' });
+      }
+    };
+
+    // A fragment click keeps the layout. Back/Forward restores the entry's own flags.
+    window.addEventListener('popstate', event => {
+      pendingRestoreScrollY = null;
+      if (pendingFragmentHash && location.hash === pendingFragmentHash && event.state == null) {
+        const keepCardOrigin = hasPendingCardOrigin;
+        const cardOrigin = pendingCardOrigin;
+        pendingFragmentHash = null;
+        pendingCardOrigin = undefined;
+        hasPendingCardOrigin = false;
+        if (keepCardOrigin) {
+          try {
+            const state = isRecord(history.state) ? history.state : {};
+            history.replaceState({ ...state, cardOrigin }, '');
+          } catch { /* Keep native navigation usable if history writes are blocked. */ }
+        }
+        savePanels();
+        return;
+      }
+      pendingFragmentHash = null;
+      pendingCardOrigin = undefined;
+      hasPendingCardOrigin = false;
+      for (const panel of document.querySelectorAll(selector)) {
+        panel.open = event.state?.openDetails?.[panel.dataset.historyKey] === true;
+      }
+      const targetY = event.state?.fragmentScrollY;
+      if (typeof targetY === 'number' && Number.isFinite(targetY)) {
+        pendingRestoreScrollY = targetY;
+        restoreScroll(targetY);
+        setTimeout(() => {
+          if (pendingRestoreScrollY === targetY) {
+            restoreScroll(targetY);
+            pendingRestoreScrollY = null;
+          }
+        }, 0);
+      }
+    });
+    window.addEventListener('hashchange', () => {
+      if (pendingRestoreScrollY !== null) {
+        const targetY = pendingRestoreScrollY;
+        pendingRestoreScrollY = null;
+        restoreScroll(targetY);
+      }
+      savePanels();
+    });
+  }
+</script>
+
+<style>
+  @layer components {
+    /* layout.css draws the rail and sizes the current segment to each link. */
+    p { margin-bottom: var(--s3); }
+    summary { padding-block: var(--s3); min-block-size: 44px; min-inline-size: 44px; }
+    details { border-block: 1px solid var(--rule); }
+    details[open] { padding-bottom: var(--s3); }
+    a {
+      display: flex;
+      align-items: center;
+      min-block-size: 44px;
+      min-inline-size: 44px;
+      position: relative;
+      isolation: isolate;
+      padding: var(--s2) var(--s3);
+      color: var(--ink);
+      text-decoration: none;
+    }
+    a::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--soft);
+      opacity: 0;
+      z-index: -1;
+    }
+    a[aria-current="location"] { color: var(--deep); }
+    a[aria-current]::before { opacity: 1; }
+    @media (hover: hover) {
+      a:hover { text-decoration: underline; color: var(--deep); }
+    }
+  }
+</style>

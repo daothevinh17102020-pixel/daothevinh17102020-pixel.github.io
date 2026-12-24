@@ -1,0 +1,270 @@
+---
+import type { LocalizedSiteContent } from '@models/schema';
+import { projects } from '@content/facts';
+import { getProjectPath } from '@/i18n/routes';
+
+interface Props { content: LocalizedSiteContent }
+const { content: { projectsSection: section, meta } } = Astro.props;
+---
+<section class="container section" id="projects" tabindex="-1">
+  <h2 class="section-heading">
+    <span class="section-number" aria-hidden="true">{section.number}</span>
+    <span class="section-title">{section.title}</span>
+  </h2>
+  <p class="lead">{section.lead}</p>
+  <div class="cards">
+    {projects.map(project => {
+      const { slug } = project;
+      const card = section.items[slug];
+      const label = slug === 'grit-ai'
+        ? `${section.items['grit-ai'].typeLabel} · ${project.role}`
+        : section.items[slug].badge;
+      return (
+        <article class:list={{ personal: slug === 'grit-ai' }}>
+          <p class="meta">
+            {slug !== 'grit-ai' && (
+              <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20"
+                fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                {slug === 'mobile-customer-app' ? (
+                  <path d="M13.5 6a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM3 17c0-3 3-5 7-5s7 2 7 5z" />
+                ) : (
+                  <path d="M8 3H4v15h12V3h-4M8 2h4v3H8zM7 11l2 2 4-4" />
+                )}
+              </svg>
+            )}
+            {label}
+          </p>
+          <a data-card={slug} href={getProjectPath(meta.lang, slug)}>
+            <div class="copy">
+              <h3 id={`t-${slug}`}>{card.title}</h3>
+              <p class="summary">{card.summary}</p>
+              {slug === 'grit-ai' && <p class="question">{section.items['grit-ai'].question}</p>}
+              <span class="cta" id={`c-${slug}`}>
+                <span>{card.ctaLabel}</span>
+                <svg class="motion-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"
+                  stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 10h14m-6-6 6 6-6 6" />
+                </svg>
+              </span>
+            </div>
+            {slug === 'grit-ai' && <span class="poster" aria-hidden="true" data-title={card.title}></span>}
+          </a>
+        </article>
+      );
+    })}
+  </div>
+</section>
+
+<script>
+  import type { ProjectSlug } from '@models/schema';
+
+  type CardOrigin = { home: string; path: string; slug: ProjectSlug; top: number; returning?: true };
+  const cards = Array.from(document.querySelectorAll<HTMLAnchorElement>('#projects a[data-card]'));
+  const key = 'portfolio:card';
+
+  for (const link of cards) {
+    link.addEventListener('click', event => {
+      const card = event.currentTarget as HTMLAnchorElement;
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+          event.altKey || event.shiftKey || (card.target && card.target !== '_self')) return;
+
+      const top = card.closest('article')!.getBoundingClientRect().top;
+      if (!Number.isFinite(top)) return;
+      const origin: CardOrigin = {
+        home: location.pathname, path: card.pathname, slug: card.dataset.card as ProjectSlug, top,
+      };
+      try {
+        history.replaceState({ ...history.state, cardOrigin: origin }, '');
+      } catch { /* The link and P1 can still work without history state. */ }
+      try {
+        sessionStorage.setItem(key, JSON.stringify(origin));
+      } catch { /* Back can still use this entry's history state. */ }
+    });
+  }
+
+  function takeReturn(): CardOrigin | undefined {
+    try {
+      const raw = sessionStorage.getItem(key);
+      if (!raw) return;
+      sessionStorage.removeItem(key);
+      const pending: CardOrigin | null = JSON.parse(raw);
+      if (pending?.returning !== true || location.hash !== '#projects' || !document.referrer) return;
+      const from = new URL(document.referrer);
+      if (from.origin === location.origin && from.pathname === pending.path) return pending;
+    } catch { /* Invalid or unavailable storage leaves the native anchor in charge. */ }
+  }
+
+  window.addEventListener('pageshow', async event => {
+    const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+    const traversal = event.persisted || navigation?.type === 'back_forward';
+    // Back/Forward belongs to this entry. Only an explicit P1 navigation uses the one-shot return.
+    const pending = takeReturn();
+    const origin: CardOrigin | undefined = traversal ? history.state?.cardOrigin
+      : navigation?.type === 'navigate' ? pending : undefined;
+    if (!origin || origin.home !== location.pathname || !Number.isFinite(origin.top)) return;
+    const card = cards.find(link => link.dataset.card === origin.slug && link.pathname === origin.path);
+    if (!card) return;
+
+    const article = card.closest('article')!;
+    const url = location.href;
+    await document.fonts.ready;
+    // Native scroll restoration and the sticky header can still move the article after pageshow.
+    let top = article.getBoundingClientRect().top;
+    for (let frame = 0; frame < 6; frame++) {
+      await new Promise<number>(resolve => requestAnimationFrame(resolve));
+      if (location.href !== url) return;
+      const next = article.getBoundingClientRect().top;
+      if (frame > 0 && next === top) break;
+      top = next;
+    }
+    card.focus({ preventScroll: true });
+    const delta = article.getBoundingClientRect().top - origin.top;
+    if (Math.abs(delta) > 1) window.scrollBy(0, delta);
+
+    // A shorter viewport can put the previous reading position entirely off screen.
+    const rect = card.getBoundingClientRect();
+    const inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+    if (rect.top >= window.innerHeight || rect.bottom <= inset) window.scrollBy(0, rect.top - inset);
+  });
+</script>
+
+<style is:global>
+  @layer components {
+    [data-page="home"] .section:focus-visible { outline: none; }
+    [data-page="home"] .section:focus-visible > h2 {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+      width: fit-content;
+    }
+    [data-page="home"] .section-heading { margin-bottom: var(--s4); }
+    [data-page="home"] .section > .lead {
+      max-width: var(--measure);
+      color: var(--muted);
+      margin-bottom: var(--s6);
+    }
+    [data-page="home"] main .section a:where(:not([data-card])) {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--s2);
+      min-height: 44px;
+      font: var(--type-nav);
+    }
+  }
+</style>
+
+<style>
+  @layer components {
+    #projects > h2 { margin-bottom: var(--s2); }
+    #projects > .lead { margin-bottom: var(--s4); }
+
+    .cards, article, a[data-card], .copy {
+      display: grid;
+      min-width: 0;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    article { grid-template-rows: auto 1fr; }
+    :where(article:not(.personal)) .copy { grid-template-rows: auto 1fr auto; }
+    article + article { margin-top: var(--project-space); }
+    article.personal {
+      margin-top: var(--s7);
+      padding-top: var(--s7);
+      border-top: var(--hairline) solid var(--rule);
+    }
+    .meta {
+      display: flex;
+      align-items: center;
+      gap: var(--s2);
+      margin-bottom: var(--s3);
+      font: var(--type-meta);
+      color: var(--deep);
+    }
+    .meta svg {
+      flex: none;
+      stroke-width: var(--artifact-stroke);
+    }
+    a[data-card] {
+      color: var(--ink);
+      text-decoration: none;
+      font: var(--type-body);
+    }
+    h3, .cta {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+    }
+    h3 {
+      font: var(--type-h3);
+      font-weight: 700;
+    }
+    .summary, .question {
+      margin-top: var(--s2);
+      max-width: var(--measure);
+      text-wrap: pretty;
+    }
+    .cta {
+      align-self: end;
+      margin-top: var(--s3);
+      gap: var(--s2);
+      font: var(--type-nav);
+      color: var(--accent-ink);
+    }
+    .cta svg { flex: none; }
+    .personal a[data-card] {
+      align-items: start;
+      row-gap: var(--s4);
+    }
+    .poster {
+      display: grid;
+      width: 100%;
+      max-width: var(--measure);
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-media);
+      background: var(--panel);
+    }
+    /* The image covers the decorative title only when it loads. */
+    .poster::before {
+      grid-area: 1 / 1;
+      place-self: center;
+      content: attr(data-title);
+      font: var(--type-h3);
+    }
+    .poster::after {
+      grid-area: 1 / 1;
+      content: "";
+      border-radius: inherit;
+      background: url('/media/grit-ai-poster.jpg') center / cover no-repeat;
+    }
+    h3, .cta > span {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+    a:focus-visible :is(h3, .cta > span) { text-decoration-thickness: 2px; }
+    a:focus-visible .cta { color: var(--deep); }
+    @media (hover: hover) {
+      a:hover :is(h3, .cta > span) { text-decoration-thickness: 2px; }
+      a:hover .cta { color: var(--deep); }
+    }
+
+    @media (min-width: 1100px) {
+      .cards, .personal a[data-card] {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: var(--s6);
+      }
+      .poster { max-width: none; }
+      article + article:not(.personal) { margin-top: 0; }
+      .personal { grid-column: 1 / -1; }
+      /* Align both bank links through their real, focusable boxes. */
+      @supports (grid-template-rows: subgrid) {
+        article:not(.personal) {
+          grid-row: 1 / span 4;
+          grid-template-rows: subgrid;
+        }
+        article:not(.personal) :is(a, .copy) {
+          grid-row: span 3;
+          grid-template-rows: subgrid;
+        }
+      }
+    }
+  }
+</style>

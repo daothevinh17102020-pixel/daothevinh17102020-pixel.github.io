@@ -1,0 +1,31 @@
+{
+  "name": "dao-the-vinh-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "npm run check:content && astro build && npm run check:dist",
+    "build:raw": "astro build",
+    "preview": "node tools/serve-dist.mjs",
+    "typecheck": "astro check",
+    "check:content": "node tools/verify-content.mjs",
+    "check:dist": "node tools/verify-dist.mjs",
+    "check:design": "node tools/check-design.mjs --self-test",
+    "generate:cv": "node tools/generate-cv.mjs",
+    "generate:og": "node tools/generate-og.mjs",
+    "test:e2e": "playwright test",
+    "verify:all": "npm run typecheck && npm run check:content && npm run build:raw && npm run check:dist && npm run check:design && npm run test:e2e",
+    "docs:index": "node tools/build-docs-index.mjs",
+    "docs:check": "node tools/build-docs-index.mjs --check"
+  },
+  "dependencies": {
+    "astro": "^5.16.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.6",
+    "@axe-core/playwright": "^4.11.0",
+    "@playwright/test": "^1.56.1",
+    "typescript": "^5.9.3"
+  }
+}

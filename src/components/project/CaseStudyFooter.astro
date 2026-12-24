@@ -1,0 +1,31 @@
+---
+import type { ProjectPages, ProjectSlug } from '@models/schema';
+interface Props { page: ProjectPages[ProjectSlug] }
+const { page: { nextProject, contactCtaLabel } } = Astro.props;
+const returnsToProjects = nextProject.href.endsWith('#projects');
+---
+<div class="hairline next">
+  <a href={nextProject.href}>
+    <span>
+      {!returnsToProjects && <span class="label">{nextProject.label}</span>}
+      <strong>{nextProject.title}</strong>
+    </span>
+    <svg class="motion-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6" /></svg>
+  </a>
+  <a href="#contact">{contactCtaLabel}</a>
+</div>
+
+<style>
+  @layer components {
+    .next { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--s3); }
+    a { display: inline-flex; align-items: center; min-block-size: 44px; min-inline-size: 44px; font: var(--type-nav); gap: var(--s2); }
+    .label { display: block; color: var(--muted); font: var(--type-meta); margin-bottom: var(--s1); }
+    a:first-child { font: var(--type-h3); align-items: end; text-decoration: none; }
+    strong { text-decoration: underline 1px; text-underline-offset: 3px; }
+    a:focus-visible strong { text-decoration-thickness: 2px; }
+    @media (hover: hover) {
+      a:hover strong { text-decoration-thickness: 2px; }
+    }
+    svg { align-self: end; margin-bottom: var(--s1); flex-shrink: 0; }
+  }
+</style>

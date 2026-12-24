@@ -1,0 +1,26 @@
+---
+import ProjectLayout from '@layouts/ProjectLayout.astro';
+import content from '@content/en';
+import SiteHeader from '@components/navigation/SiteHeader.astro';
+import SiteFooter from '@components/contact/SiteFooter.astro';
+import CaseStudyHeader from '@components/project/CaseStudyHeader.astro';
+import CaseStudyToc from '@components/project/CaseStudyToc.astro';
+import CaseStudyBody from '@components/project/CaseStudyBody.astro';
+import CaseStudyFooter from '@components/project/CaseStudyFooter.astro';
+import BankCustomerDiagram from '@components/evidence/BankCustomerDiagram.astro';
+
+const slug = 'mobile-customer-app';
+const locale = content.meta.lang;
+const page = content.projectPages[slug];
+---
+<ProjectLayout {locale} {slug} {page} skipLink={content.skipLink}>
+  <SiteHeader slot="header" {content} />
+  <CaseStudyHeader slot="back" {page} {locale} back />
+  <CaseStudyHeader slot="intro" {page} {locale} />
+  <CaseStudyToc slot="toc" {page} />
+  <CaseStudyBody {page}>
+    <BankCustomerDiagram slot="diagram" diagram={page.diagram} />
+  </CaseStudyBody>
+  <CaseStudyFooter slot="next" {page} />
+  <SiteFooter slot="footer" {content} />
+</ProjectLayout>
